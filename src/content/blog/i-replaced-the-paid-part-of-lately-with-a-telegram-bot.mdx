@@ -1,0 +1,73 @@
+---
+title: 'I replaced the paid part of Lately with a Telegram bot'
+description: 'I kept my private weekly letter on WordPress.com and replaced the paid Lately capture layer with a private Telegram bot, Muse, and MCP.'
+pubDate: 'Dec 09 2026'
+category: 'work-systems'
+heroImage: '../../assets/i-replaced-the-paid-part-of-lately-with-a-telegram-bot.webp'
+---
+
+import museShot from '../../assets/lately-telegram-bot-muse-schedule.jpg';
+import telegramShot from '../../assets/lately-telegram-bot-telegram-chat.jpg';
+
+I kept my private weekly letter on WordPress.com and replaced the paid capture layer with a private Telegram bot, Muse, and WordPress.com MCP.
+
+I wrote about the letter, [nishcurious](https://nishcurious.wordpress.com), earlier this month. Most Fridays, I publish a short [Lately](https://wordpress.com/support/lately/) letter for approved readers. During the week, I collect links, photos, quotes, music, and small notes from my days. Lately groups those captures into sections such as Reading, Listening, Watching, Trying, Pondering, and Doing.
+
+The product worked well for me. Then my site asked me to upgrade because my plan did not include AI credits.
+
+I did not want to move the letter to another platform. The archive, reader list, and weekly format were already in place. Moving would have created work that had nothing to do with writing the letter.
+
+So I changed the part that had become paid.
+
+## How captures move now
+
+I send each capture to a private Telegram bot. Muse checks the bot every 5 minutes and brings new captures into a dedicated chat. From there, Muse adds each capture to the current weekly draft on WordPress.com through [MCP](https://wordpress.com/support/mcp/#what-is-mcp).
+
+The flow looks like this:
+
+1. I send a link, photo, quote, or thought to the bot.
+2. Muse checks for new captures every 5 minutes.
+3. Muse adds each capture to the current draft in the right Lately section.
+4. I get a confirmation in Telegram and in Muse.
+5. I review the draft before anything is published.
+
+Publishing can email subscribers, so approval stays with me. Muse can prepare the draft. It cannot send the letter on its own.
+
+The bot accepts captures from my private chat and ignores messages from other chats. Its credential is stored through secure entry. I have left the bot name and other account details out of this post because nobody else needs access to it.
+
+## Keeping the old format
+
+Before Muse edited a draft, it read two published letters and recorded the format I already used.
+
+My letters have no introduction or sign-off. A section appears only when I have a capture for it. Link captures use a linked title with a short note. Photos stay large and usually have no caption. A quiet week stays short.
+
+That last rule matters to me. A weekly letter should reflect the week I had. It should not gain extra material because a tool can produce more text.
+
+Muse also keeps the Lately section and capture blocks in WordPress. The draft renders in the same format as my earlier letters, even though the captures now arrive through a different route.
+
+## The first test
+
+The first two Telegram captures were links to my own newsletters. One was [HighDegree* Marketing Issue 44](https://serplabseo.com/gsc-ai-clicks-rank-drops-seo-checklists-23-years-ai-seo-highdegree-marketing-issue-44/). The other was [WP More Issue 68](https://wpmore.net/wp-marketing-fight-ai-first-hiring-why-do-only-22-of-new-sites-pick-wordpress-wp-more-issue-68/).
+
+Muse added both to the Reading section of the current draft and sent me a confirmation in Telegram. The draft stayed unpublished. That was the result I wanted from the first test.
+
+There was one useful failure during setup. Telegram returned HTTP 404 when Muse first checked the bot. I had entered the exact credential, but the helper was encoding the secure placeholder before the real credential could be swapped in. Fixing the helper fixed the check.
+
+I am keeping that detail in the story because setup posts often hide the broken step. Mine had one.
+
+<div style="display:flex;gap:1rem;align-items:flex-start;flex-wrap:wrap;justify-content:center">
+  <figure style="flex:1 1 220px;max-width:300px;margin:0"><img src={museShot.src} alt="Screenshot of Muse confirming that the Lately compile now runs weekly, every Friday at around 5:06pm Asia/Dhaka" /></figure>
+  <figure style="flex:1 1 220px;max-width:300px;margin:0"><img src={telegramShot.src} alt="Screenshot of the Telegram bot chat: approving the draft, the Week 50 publish confirmation, and the new 5-minute check" /></figure>
+</div>
+
+## What still needs work
+
+This setup has limits.
+
+Muse checks Telegram on a schedule, so a capture can take up to 5 minutes to appear. The bot reads messages sent to it. It does not read my other Telegram chats.
+
+**Update, 11 December:** photo handling works. I sent a screenshot of Kieran Flanagan’s “The life of a marketer in 2026” post to the bot with the caption “what a time to be a marketer.” Muse downloaded the largest version from Telegram, uploaded it to the WordPress media library, and placed it in the Pondering section with my caption. I saw the image in the draft before I approved the letter. I did not download or upload anything by hand.
+
+The first letter also went through this workflow on 11 December. Muse compiled nine captures, added six relevant tags, and showed me the exact draft. I approved it in Telegram, and Muse published [Lately — Week 50, 2026](https://nishcurious.wordpress.com/2026/12/11/lately-week-50-2026/). Capture, drafting, photo upload, approval, and publishing now work. I still need to check the email readers received before I call every part of the process verified.
+
+For now, the letter stays where it was. I still collect captures in Telegram, review the draft, and decide when it goes out. I replaced the paid part and kept the rest.
