@@ -1,231 +1,78 @@
 # nishat.blog — Design System
 
-A reference for the visual language, layout rules, and component patterns used across the site. Follow this when building new pages or components.
-
----
+Reference for the visual language, layout rules and component patterns of the redesign (live since 2026-12-20). Follow this when building new pages or components. Tokens live in `src/styles/global.css`; component styles are scoped `<style>` blocks.
 
 ## Philosophy
 
-Minimal, readable, and fast. No frameworks, no Tailwind — just vanilla CSS with custom properties. The design never competes with the writing. Every decision favors legibility and whitespace over decoration.
-
----
+Editorial, warm and friendly: an off-white page, deep navy ink, one yellow accent, soft rounded cards. Vanilla CSS only, no Tailwind or UI framework. **Light theme only** (no dark mode).
 
 ## Typography
 
-**Primary font:** Atkinson Hyperlegible (local `.woff`, via Astro font API)
-- Regular: `weight: 400`
-- Bold: `weight: 700`
-- CSS variable: `var(--font-atkinson)`
-- Fallback stack: `system-ui, -apple-system, sans-serif`
+All fonts are self-hosted at build via Astro's font API (`fontProviders.google()` in `astro.config.mjs`, rendered by `<Font>` in `BaseHead.astro`). No runtime Google Fonts requests.
 
-**Monospace (code):** `'Fira Code', 'Cascadia Code', 'Consolas', monospace`
-
-**Base type scale:**
-
-| Element | Size | Weight | Line height |
+| Role | Font | Variable | Weights |
 |---|---|---|---|
-| Body | 18px (16px mobile) | 400 | 1.75 |
-| h1 | 2.25rem (1.75rem mobile) | 700 | 1.25 |
-| h2 | 1.75rem (1.375rem mobile) | 700 | 1.25 |
-| h3 | 1.375rem | 700 | 1.25 |
-| h4 | 1.125rem | 700 | 1.25 |
-| h5 | 1rem | 700 | 1.25 |
-| Small / meta / labels | 0.875rem | varies | — |
-| Uppercase labels | 0.8rem | 600 | letter-spacing: 0.07–0.1em |
+| Body | Inter | `--font-body` | 400, 500, 600, 700 |
+| Headings / display | Space Grotesk | `--font-display` | 500, 600, 700 |
+| Labels, dates, code | JetBrains Mono | `--font-mono` | 400, 500 |
 
-**Rendering:** `-webkit-font-smoothing: antialiased`, `text-rendering: optimizeLegibility`
+To add a font or weight, edit `astro.config.mjs` (and a `<Font>` tag in `BaseHead.astro` for a new variable). Do not add `<link>` tags to Google Fonts.
 
----
+Scale: body 17px (16px under 760px), line-height 1.7. h1 3rem / h2 2rem / h3 1.375rem / h4 1.125rem (h1 2.25rem and h2 1.625rem under 760px). Headings use display font, weight 700, tight negative letter-spacing. Post prose: 18px (17px mobile), line-height 1.8.
+`.mono` = uppercase mono label, 13px, letter-spacing 0.08em, `--color-ink-soft`.
 
-## Color Palette
+## Colour tokens (`:root`)
 
-All colors are CSS custom properties defined in `src/styles/global.css`. Dark mode is automatic via `@media (prefers-color-scheme: dark)` — no toggle, no JS.
+| Token | Value | Use |
+|---|---|---|
+| `--color-ground` | `#fafaf7` | Page background |
+| `--color-surface` | `#ffffff` | Cards, dialog |
+| `--color-band` | `#f1f1ea` | Hover fills, subtle bands |
+| `--color-line` | `#e4e4dc` | Borders, dividers |
+| `--color-ink` | `#0e1a3a` | Headings, primary buttons, dark panels |
+| `--color-ink-soft` | `#4a5370` | Muted text |
+| `--color-body` | `#1f2a4a` | Post body text |
+| `--color-on-ink` | `#fafaf7` | Text on dark |
+| `--color-link` | `#2350d8` | Links, active nav |
+| `--color-accent` | `#f5c518` | Yellow highlight, progress bar, blockquote border |
+| `--color-red` / `--color-blue` / `--color-green` | `#e5483a` / `#4c7bff` / `#1f9d55` | Decorative accents |
 
-| Variable | Light | Dark | Usage |
-|---|---|---|---|
-| `--accent` | `#4f46e5` (indigo-600) | `#818cf8` (indigo-400) | Links, active nav, buttons, blockquote border |
-| `--accent-hover` | `#4338ca` (indigo-700) | `#a5b4fc` (indigo-300) | Hover state for accented elements |
-| `--bg` | `#ffffff` | `#0f0f13` | Page background, header background |
-| `--bg-subtle` | `#f9f9fb` | `#17171d` | Nav link hover fill, subtle surfaces |
-| `--text` | `#111118` | `#e8e8f0` | Body text, headings |
-| `--text-muted` | `#6b7280` | `#9ca3af` | Dates, descriptions, footer, labels |
-| `--border` | `#e5e7eb` | `#2a2a35` | Dividers, input borders, card outlines |
-| `--code-bg` | `#f3f4f6` | `#1e1e28` | Inline code and code block background |
-| `--box-shadow` | `0 1px 3px rgba(0,0,0,0.08), 0 4px 12px rgba(0,0,0,0.06)` | darker equivalents | Elevation if needed |
-
-**Rule:** Never hardcode a color value. Always use a CSS variable so dark mode is automatic.
-
----
+Category tag colours: `--tag-reading-*` (blue), `--tag-watching-*` (red), `--tag-personal-*` (yellow), `--tag-work-*` (green), `--tag-hobby-*` (grey), each with `-bg` and `-ink`. Legacy aliases (`--accent`, `--bg`, `--text`, `--border`, `--code-bg`...) still exist for older markup.
+**Rule:** never hardcode a colour; use a token (the few hover shades such as `#1b2a57` for navy hover are the only exceptions).
 
 ## Layout
 
-**Max content width:** `680px`
+- `.wrap`: `max-width: var(--container-page)` (1200px), side padding `var(--gutter)` (40px, 20px under 760px).
+- Reading column: `--container-read` 720px for post body.
+- Radii: `--radius-sm` 12, `--radius-md` 18, `--radius-lg` 24, `--radius-xl` 32. Buttons 14, images in prose 16, pills 999.
+- Breakpoints: **900px** (header collapses to hamburger menu), **760px** (gutter, type scale and hero shrink).
 
-```css
-main {
-  width: 680px;
-  max-width: calc(100% - 2rem);
-  margin: 0 auto;
-  padding: 3rem 1rem;       /* 2rem 1rem on mobile */
-}
-```
+## Components (`src/components/`)
 
-All layout containers (header nav, footer inner, subscribe strip) use the same `max-width: 680px; margin: 0 auto` pattern. This keeps everything optically aligned.
+- **Header**: sticky, 72px (64px mobile), blurred ground background, logo mark + wordmark, nav links from `NAV_ITEMS` in `src/consts.ts`, Subscribe button opening a `<dialog>`. Under 900px the links collapse into a hamburger dropdown (`aria-expanded`, closes on link click or Escape).
+- **Footer**: `SubscribeBox` (navy panel with Kit form) + link bar (About, All Writings, X, LinkedIn, Bluesky, RSS, Sitemap).
+- **SubscribeForm / SubscribeBox**: posts to `KIT_FORM_ACTION` in `consts.ts` (Kit form 4833546). `variant="dark" | "light"`, `idPrefix` keeps ids unique.
+- **PostRow**: date (mono) · title · `CategoryTag`; used on home, `/writings/`, category pages, 404.
+- **CategoryTag**: pill coloured by `CATEGORY_TAG` mapping in `consts.ts`.
+- **Buttons** (`global.css`): `.btn` outlined, `.btn-primary` navy fill, 48px high.
 
-**Breakpoints:**
-- `max-width: 680px` — body font drops to 16px, h1/h2 scale down, main padding reduces
-- `max-width: 500px` — list rows stack vertically (post title + date)
-- `max-width: 480px` — footer row stacks vertically
+## Pages
 
----
+- `/` hero (headline with yellow `<mark>`, avatar), Latest posts (newest Reading + Watching issue as cards), Recent writing (8 rows), four newsletters, profile strip.
+- `/about/` hero, "My WordCamp journey" card, bio, stats, timeline, Say hi (`#say-hi`), subscribe (`#subscribe`). Contains the Person JSON-LD.
+- `/writings/` all posts, `/category/[category]/` per-category lists (noindex, not in sitemap).
+- `/404` custom 404 (noindex).
+- Posts (`BlogPost.astro`): reading and watching lists use the link-list layout (left-aligned head, "In this issue" contents); other posts use the centred story layout. Both have breadcrumb, byline, share buttons (X, LinkedIn, copy link), reading-progress bar, related posts and prev/next.
 
-## Header
+## Prose
 
-- Sticky, `top: 0`, `z-index: 10`
-- Height: `56px`
-- Background: `var(--bg)`, bottom border: `1px solid var(--border)`
-- Padding: `0 1.5rem`
+Links underlined, blockquote with 4px accent left border, inline code on `--code-bg`, code blocks navy with light text and horizontal scroll, images rounded 16px, tables full width with 1px line borders.
 
-**Logo:** 20×20 favicon image + site title in one flex row, `gap: 0.45rem`. Font: 1rem, weight 700, `letter-spacing: -0.01em`, color `var(--text)`. Hover → `var(--accent)`.
+## Patterns to follow
 
-**Nav links** (`HeaderLink.astro`):
-- Size: 0.9rem, weight 500, color `var(--text-muted)`
-- Padding: `0.35rem 0.65rem`, border-radius: `6px`
-- Hover: color → `var(--text)`, background → `var(--bg-subtle)`
-- Active (current page): color → `var(--accent)`, weight 600
-
----
-
-## Footer
-
-Three-part structure (top to bottom inside `<footer>`):
-
-1. **Subscribe strip** — compact Kit form above the divider
-2. **Divider** — `1px solid var(--border)` via `border-bottom` on `.subscribe`
-3. **Footer bar** — copyright left, links right
-
-**Subscribe strip:**
-- Label: 0.8rem, weight 600, uppercase, `letter-spacing: 0.07em`, color `var(--text-muted)`
-- Input + button in a flex row, `gap: 0.5rem`
-- Input: `border: 1px solid var(--border)`, `border-radius: 5px`, background `var(--bg)`, focus border → `var(--accent)`
-- Button: background `var(--accent)`, white text, hover → `var(--accent-hover)`, border-radius `5px`
-
-**Footer bar:**
-- Font: 0.875rem, color `var(--text-muted)`
-- Links: weight 500, `text-decoration: none`, hover → `var(--accent)`
-- RSS link: uppercase, `letter-spacing: 0.05em`, 0.8rem
-- Separators: `·` in color `var(--border)`
-
----
-
-## Post Layout (`BlogPost.astro`)
-
-```
-[sticky header]
-<main>
-  <article>
-    <header class="post-header">   ← date + h1 + description, border-bottom
-    [hero image]                   ← full width, border-radius 8px
-    <div class="prose">            ← slot for post body
-  </article>
-</main>
-[footer with subscribe strip]
-```
-
-**Post header:**
-- Meta (date): 0.875rem, `var(--text-muted)`
-- h1: 2rem (1.625rem mobile), line-height 1.2
-- Description: 1.1rem, `var(--text-muted)`
-- Bottom border: `1px solid var(--border)`, padding-bottom `1.5rem`
-
-**Hero image:** `width: 100%`, `border-radius: 8px`, rendered at 680×360
-
-**Prose body:** `line-height: 1.8`
-
----
-
-## Post List (Writings page / Homepage recent posts)
-
-Each post row is a flex link:
-- Title left (weight 500), date right (0.875rem, `var(--text-muted)`, `white-space: nowrap`)
-- Padding: `0.75rem 0`, bottom border: `1px solid var(--border)`
-- Hover: all text → `var(--accent)`, no underline
-- Optional description below: 0.875rem, `var(--text-muted)`, margin `0.25rem 0 0.75rem 0`
-- On `max-width: 500px`: column layout, title above date
-
----
-
-## Prose Elements
-
-**Links:** `var(--accent)`, no underline by default. Hover → `var(--accent-hover)` + underline.
-
-**Blockquote:**
-```css
-border-left: 3px solid var(--accent);
-padding: 0.25rem 0 0.25rem 1.25rem;
-color: var(--text-muted);
-font-style: italic;
-```
-
-**Inline code:** 0.875em, `padding: 0.15em 0.4em`, `background: var(--code-bg)`, `border-radius: 4px`
-
-**Code blocks:** `padding: 1.25rem 1.5rem`, `border-radius: 8px`, `border: 1px solid var(--border)`, `background: var(--code-bg)`, `overflow-x: auto`
-
-**HR:** `border-top: 1px solid var(--border)`, `margin: 2rem 0`, no other styling
-
-**Images:** `max-width: 100%`, `border-radius: 6px`
-
-**Tables:** full width, `border-collapse: collapse`, cells padded `0.5rem 0.75rem`, `border: 1px solid var(--border)`
-
----
-
-## Spacing Rhythm
-
-| Token | Value | Used for |
-|---|---|---|
-| `0.25rem` | 4px | Tight gaps (list item bottom, nav gap) |
-| `0.5rem` | 8px | Input/button row gap |
-| `0.75rem` | 12px | Post row padding, small margins |
-| `1rem` | 16px | Base horizontal padding |
-| `1.25rem` | 20px | Paragraph margin, blockquote indent |
-| `1.5rem` | 24px | Section padding, horizontal nav padding |
-| `2rem` | 32px | HR margin, section gaps |
-| `2.5rem` | 40px | Large section separation |
-| `3rem` | 48px | Main top/bottom padding |
-
----
-
-## Border Radius
-
-| Value | Used for |
-|---|---|
-| `4px` | Inline code, favicon image |
-| `5px` | Form inputs, buttons |
-| `6px` | Nav link hover background, images |
-| `8px` | Code blocks, hero image |
-| `999px` | Pill-shaped tags (about page social links) |
-
----
-
-## Transitions
-
-All interactive transitions use `0.15s` with no easing specified (defaults to `ease`):
-```css
-transition: color 0.15s;
-transition: color 0.15s, background-color 0.15s;
-transition: border-color 0.15s;
-transition: background 0.15s;
-```
-
-No transform animations. No entrance animations. Keep it still.
-
----
-
-## Patterns to Follow
-
-- **No hardcoded colors.** Always use a CSS variable.
-- **No Tailwind, no UI framework.** Scoped `<style>` blocks per component or additions to `global.css`.
-- **Scoped styles in components.** Only truly global styles (reset, type scale, color vars) go in `global.css`.
-- **New pages get the form automatically** — it lives in `Footer.astro`, not on individual pages.
-- **JSON-LD schema** is injected by `BlogPost.astro` for every post — no action needed in frontmatter.
-- **Third-party scripts** go only in `src/components/ExternalSnippets.astro` — never inline in pages.
+- **Whitespace trap:** Astro's HTML compression drops the space between text and an inline element when they sit on different lines. Write `text{' '}\n<a ...>` or keep them on one line (this caused "my**mind**" and "news,HighDegree" bugs).
+- Scoped styles per component; only reset, type scale and tokens go in `global.css`.
+- Forms and the subscribe box live in `Footer`/`Header`, not on individual pages.
+- JSON-LD `BlogPosting` is injected by `BlogPost.astro`; no frontmatter needed.
+- Third-party scripts go only in `src/components/ExternalSnippets.astro`.
+- Check mobile (360px) and desktop before shipping; keep tap targets at least 40px.

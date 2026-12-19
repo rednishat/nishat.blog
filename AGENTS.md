@@ -28,8 +28,10 @@ No test runner or linter is configured.
 Astro v7 static blog with MDX support. No UI framework (React/Vue/etc.) — all components are `.astro` files. No Tailwind — vanilla CSS only.
 
 **Pages:**
-- `/` — `src/pages/index.astro` (intro + 5 most recent posts)
-- `/blog` — `src/pages/blog/index.astro` (full post listing)
+- `/` — `src/pages/index.astro` (hero, newest Reading + Watching issue cards, 8 recent posts, newsletters)
+- `/writings/` — `src/pages/writings/index.astro` (full post listing; there is no `/blog`)
+- `/category/[category]/` — `src/pages/category/[category].astro` (noindex, excluded from sitemap)
+- `/404` — `src/pages/404.astro` (custom, noindex)
 - `/[slug]/` — `src/pages/[...slug].astro` (individual post — posts live at root, not under `/blog/`)
 - `/about` — `src/pages/about.astro`
 - `/rss.xml` — `src/pages/rss.xml.js`
@@ -44,18 +46,23 @@ description: 'Short description'
 pubDate: 'Jul 08 2022'
 updatedDate: 'Jan 01 2024'        # optional
 heroImage: '../../assets/img.jpg' # optional — path relative to the post file
+category: 'work-systems'          # personal | work-systems | hobby-projects | reading-list | watching-list
+noindex: true                     # optional — archived copies; also add to the sitemap filter in astro.config.mjs
+canonicalURL: 'https://...'       # optional — archived copies
 ---
 ```
 
 **Layout:** `src/layouts/BlogPost.astro` wraps each post with `BaseHead`, `Header`, `Footer`, hero image, and auto-injects JSON-LD `BlogPosting` schema. No frontmatter changes needed for schema — it's automatic.
 
-**Styling:** `src/styles/global.css` — global styles, CSS variables, dark mode via `prefers-color-scheme`. Per-component styles in scoped `<style>` blocks. Max content width: 680px.
+**Styling:** `src/styles/global.css` — tokens and global styles; light theme only (no dark mode). Per-component styles in scoped `<style>` blocks. Page container 1200px (`.wrap`), post reading column 720px. Full visual spec: `design.md` (read it before any UI work).
 
-CSS variable palette: `--accent`, `--accent-hover`, `--bg`, `--bg-subtle`, `--text`, `--text-muted`, `--border`, `--code-bg`, `--box-shadow`.
+Tokens: `--color-ground`, `--color-surface`, `--color-band`, `--color-line`, `--color-ink`, `--color-ink-soft`, `--color-body`, `--color-link`, `--color-accent` (yellow), plus `--tag-*` category colours. Legacy aliases (`--accent`, `--bg`, `--text`, `--border`...) still work.
+
+**Gotcha:** Astro drops the space between text and an inline element on the next line — write `text{' '}` before the `<a>`/`<mark>`.
 
 **Fonts (redesign):** Inter (`--font-body`), Space Grotesk (`--font-display`), JetBrains Mono (`--font-mono`), self-hosted at build via Astro's font API with `fontProviders.google()` (configured in `astro.config.mjs`, rendered by `<Font>` in `BaseHead.astro`). No runtime Google Fonts requests. Old Atkinson files remain in `src/assets/fonts/` unused.
 
-**Site constants:** `src/consts.ts` — `SITE_TITLE`, `SITE_DESCRIPTION`.
+**Site constants:** `src/consts.ts` — `SITE_TITLE`, `SITE_DESCRIPTION`, `CATEGORIES`, `CATEGORY_TAG`, `NAV_ITEMS`, `KIT_FORM_ACTION`.
 
 **Integrations:** `@astrojs/mdx`, `@astrojs/sitemap` (auto-generates `/sitemap-index.xml` + `/sitemap-0.xml` on every build).
 
@@ -79,12 +86,12 @@ Current active scripts: Google Analytics 4 (`G-QNTCGMT79H`).
 - `public/CNAME` contains `nishat.blog` — preserves custom domain after each deploy; do not delete
 - Custom domain DNS: Spaceship.com → 4 A records to GitHub Pages IPs + CNAME `www` → `rednishat.github.io`
 
-## Current state (as of 2026-06-25)
+## Current state (as of 2026-12-20)
 
-- About page complete with real bio, avatar (`src/assets/nishat.png`), social links
-- One real post: `how-my-fear-became-my-main-motivator.md` (originally from Medium, Nov 2022)
+- Redesign live since 2026-12-20 (merged to `main`, commits `6d9385a` + `aecece9`): new header/footer/home/about/writings/category/post layouts, hamburger menu under 900px, custom 404, self-hosted Inter / Space Grotesk / JetBrains Mono
+- 24 posts, all URLs and bodies unchanged by the redesign (verified against live)
 - Google Analytics wired up via `ExternalSnippets.astro`
-- Sitemap, robots.txt, and JSON-LD schema all in place
+- Sitemap (23 URLs; noindex copies and category pages excluded), robots.txt, JSON-LD (BlogPosting + Person) in place
 
 ## Documentation
 
