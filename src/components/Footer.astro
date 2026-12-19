@@ -1,87 +1,36 @@
 ---
-import KitSubscribeForm from './KitSubscribeForm.astro';
+import SubscribeBox from './SubscribeBox.astro';
 const year = new Date().getFullYear();
 ---
 
+<SubscribeBox />
 <footer>
-	<div class="footer-form">
-		<KitSubscribeForm />
-	</div>
-	<div class="footer-inner">
-		<span>&copy; {year} Nishat Shahriyar</span>
+	<div class="wrap inner">
+		<div class="left">
+			<a href="/" class="word">nishat<span>.blog</span></a>
+			<nav><a href="/about/">About Me</a><a href="/writings/">All Writings</a></nav>
+			<span class="copy">&copy; {year} Nishat Shahriyar · Made in Sylhet, Bangladesh</span>
+		</div>
 		<div class="links">
-			<a href="https://twitter.com/rednishat" target="_blank" rel="noopener">X</a>
-			<span class="sep">&middot;</span>
+			<a href="https://x.com/rednishat" target="_blank" rel="noopener">X</a>
 			<a href="https://www.linkedin.com/in/nishatshahriyar/" target="_blank" rel="noopener">LinkedIn</a>
-			<span class="sep">&middot;</span>
 			<a href="https://bsky.app/profile/rednishat.bsky.social" target="_blank" rel="noopener">Bluesky</a>
-			<span class="sep">&middot;</span>
-			<a href="/rss.xml" class="rss">RSS</a>
-			<span class="sep">&middot;</span>
+			<a href="/rss.xml">RSS</a>
 			<a href="/sitemap-index.xml">Sitemap</a>
 		</div>
 	</div>
 </footer>
 
 <style>
-	footer {
-		padding: 0 1.5rem 2rem;
-		border-top: 1px solid var(--border);
-		margin-top: auto;
-	}
-
-	.footer-form {
-		max-width: 680px;
-		margin: 0 auto;
-	}
-
-	.footer-inner {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		max-width: 680px;
-		margin: 0 auto;
-		padding-top: 1.5rem;
-		border-top: 1px solid var(--border);
-		font-size: 0.875rem;
-		color: var(--text-muted);
-		gap: 1rem;
-	}
-
-	.links {
-		display: flex;
-		align-items: center;
-		gap: 1.25rem;
-	}
-
-	.links a {
-		color: var(--text-muted);
-		text-decoration: none;
-		font-weight: 500;
-		transition: color 0.15s;
-	}
-
-	.links a:hover {
-		color: var(--accent);
-		text-decoration: none;
-	}
-
-	.sep {
-		color: var(--border);
-		user-select: none;
-	}
-
-	.rss {
-		letter-spacing: 0.05em;
-		font-size: 0.8rem;
-		text-transform: uppercase;
-	}
-
-	@media (max-width: 480px) {
-		.footer-inner {
-			flex-direction: column;
-			align-items: flex-start;
-			gap: 0.75rem;
-		}
-	}
+	footer { border-top: 1px solid var(--color-line); padding: 40px 0 48px; margin-top: auto; }
+	.inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; align-items: flex-start; }
+	.left { display: flex; flex-direction: column; gap: 10px; }
+	.word { font-family: var(--font-display); font-weight: 700; font-size: 20px; color: var(--color-ink); letter-spacing: -0.02em; }
+	.word:hover { text-decoration: none; }
+	.word span { font-weight: 500; color: var(--color-ink-soft); }
+	nav { display: flex; gap: 18px; }
+	nav a, .links a { font-size: 14px; font-weight: 500; color: var(--color-ink); }
+	.copy { font-size: 13px; color: var(--color-ink-soft); }
+	.links { display: flex; gap: 22px; flex-wrap: wrap; }
+	.links a:hover, nav a:hover { color: var(--color-link); text-decoration: none; }
 </style>

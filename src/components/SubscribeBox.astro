@@ -1,0 +1,42 @@
+---
+import SubscribeForm from './SubscribeForm.astro';
+---
+
+<section class="wrap box-wrap" id="subscribe">
+	<div class="box">
+		<i class="c"></i><i class="s"></i>
+		<div class="tx">
+			<h2>Join My Newsletter</h2>
+			<p>Subscribe to get latest content by email.</p>
+		</div>
+		<div class="fm"><SubscribeForm idPrefix="footer" variant="dark" /></div>
+	</div>
+</section>
+
+<style>
+	.box-wrap { padding-bottom: 80px; }
+	.box {
+		position: relative;
+		overflow: hidden;
+		background: var(--color-ink);
+		border-radius: var(--radius-xl);
+		padding: 56px;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 40px;
+		align-items: center;
+	}
+	.c {
+		position: absolute; left: -60px; bottom: -60px; width: 200px; height: 200px;
+		border-radius: 50%; background: var(--color-link); opacity: 0.55;
+	}
+	.s {
+		position: absolute; right: 48px; top: -24px; width: 70px; height: 70px;
+		background: var(--color-red); transform: rotate(14deg);
+	}
+	.tx { position: relative; flex: 1 1 380px; }
+	.tx h2 { color: var(--color-on-ink); font-size: 44px; line-height: 1.05; margin: 0 0 12px; letter-spacing: -0.03em; }
+	.tx p { margin: 0; color: var(--color-on-ink-soft); font-size: 17px; }
+	.fm { position: relative; flex: 1 1 360px; }
+	@media (max-width: 760px) { .box { padding: 32px 24px; } .tx h2 { font-size: 34px; } }
+</style>

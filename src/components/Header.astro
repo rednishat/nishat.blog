@@ -1,64 +1,152 @@
 ---
-import { SITE_TITLE } from '../consts';
-import HeaderLink from './HeaderLink.astro';
+import { NAV_ITEMS } from '../consts';
+import SubscribeForm from './SubscribeForm.astro';
+
+const path = Astro.url.pathname;
+const isActive = (href: string) =>
+	href === '/writings/' ? path.startsWith('/writings') : path.startsWith(href);
 ---
 
-<header>
-	<nav>
-		<a href="/" class="site-title">
-			<img src="/favicon-32x32.png" alt="" width="20" height="20" class="site-favicon" />
-			{SITE_TITLE}
+<header class="site-header">
+	<div class="inner wrap">
+		<a href="/" class="logo" aria-label="nishat.blog home">
+			<span class="mark">n<i></i></span>
+			<span class="word">nishat<span>.blog</span></span>
 		</a>
-		<div class="nav-links">
-			<HeaderLink href="/writings">Writings</HeaderLink>
-			<HeaderLink href="/about">About</HeaderLink>
-		</div>
-	</nav>
+		<nav class="links" id="main-nav" aria-label="Main">
+			{NAV_ITEMS.map((item) => (
+				<a href={item.href} class:list={{ on: isActive(item.href) }}>{item.label}</a>
+			))}
+		</nav>
+		<button type="button" class="sub-btn" data-open-subscribe>Subscribe</button>
+		<button type="button" class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+			<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="bars" d="M4 7h16M4 12h16M4 17h16" /><path class="x" d="M6 6l12 12M18 6L6 18" /></svg>
+		</button>
+	</div>
 </header>
 
+<dialog id="subscribe-dialog" aria-labelledby="sub-dialog-title">
+	<div class="stripe"><span></span><span></span><span></span></div>
+	<button type="button" class="close" aria-label="Close" data-close-subscribe>
+		<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
+	</button>
+	<div class="body">
+		<h2 id="sub-dialog-title">Join My Newsletter</h2>
+		<p>Subscribe to get latest content by email.</p>
+		<SubscribeForm idPrefix="popup" variant="light" />
+	</div>
+</dialog>
+
+<script>
+	const dialog = document.getElementById('subscribe-dialog') as HTMLDialogElement | null;
+	document.querySelectorAll('[data-open-subscribe]').forEach((b) =>
+		b.addEventListener('click', () => dialog?.showModal()),
+	);
+	document.querySelectorAll('[data-close-subscribe]').forEach((b) =>
+		b.addEventListener('click', () => dialog?.close()),
+	);
+	const menuBtn = document.querySelector<HTMLButtonElement>('.menu-btn');
+	const header = document.querySelector('.site-header');
+	const setMenu = (open: boolean) => {
+		header?.classList.toggle('menu-open', open);
+		menuBtn?.setAttribute('aria-expanded', String(open));
+		menuBtn?.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+	};
+	menuBtn?.addEventListener('click', () => setMenu(!header?.classList.contains('menu-open')));
+	document.querySelectorAll('#main-nav a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+	document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+	dialog?.addEventListener('click', (e) => {
+		if (e.target === dialog) dialog.close();
+	});
+</script>
+
 <style>
-	header {
-		padding: 0 1.5rem;
-		background-color: var(--bg);
-		border-bottom: 1px solid var(--border);
+	.site-header {
 		position: sticky;
 		top: 0;
-		z-index: 10;
+		z-index: 20;
+		background: color-mix(in srgb, var(--color-ground) 92%, transparent);
+		backdrop-filter: blur(8px);
+		border-bottom: 1px solid var(--color-line);
 	}
-
-	nav {
+	.inner {
 		display: flex;
 		align-items: center;
-		justify-content: space-between;
-		max-width: 680px;
-		margin: 0 auto;
-		height: 56px;
+		gap: 28px;
+		height: 72px;
 	}
-
-	.site-title {
-		display: flex;
-		align-items: center;
-		gap: 0.45rem;
-		font-size: 1rem;
-		font-weight: 700;
-		color: var(--text);
-		text-decoration: none;
-		letter-spacing: -0.01em;
+	.logo { display: flex; align-items: center; gap: 10px; color: var(--color-ink); flex: none; }
+	.logo:hover { text-decoration: none; }
+	.mark {
+		position: relative; width: 36px; height: 36px; border-radius: 10px;
+		background: var(--color-ink); color: var(--color-on-ink);
+		display: flex; align-items: center; justify-content: center;
+		font-family: var(--font-display); font-weight: 700; font-size: 18px;
 	}
-
-	.site-favicon {
-		display: block;
-		border-radius: 4px;
+	.mark i {
+		position: absolute; right: 7px; bottom: 7px; width: 6px; height: 6px;
+		border-radius: 50%; background: var(--color-accent);
 	}
-
-	.site-title:hover {
-		color: var(--accent);
-		text-decoration: none;
+	.word { font-family: var(--font-display); font-weight: 700; font-size: 19px; letter-spacing: -0.02em; }
+	.word span { font-weight: 500; color: var(--color-ink-soft); }
+	.links { display: flex; gap: 20px; flex: 1; justify-content: center; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+	.links::-webkit-scrollbar { display: none; }
+	.links a { font-size: 14px; font-weight: 500; color: var(--color-ink); padding: 4px 0; }
+	.links a:hover { color: var(--color-link); text-decoration: none; }
+	.links a.on { color: var(--color-link); }
+	.sub-btn {
+		flex: none; height: 44px; padding: 0 18px; border: 0; border-radius: 12px;
+		background: var(--color-ink); color: var(--color-on-ink); font-weight: 600; font-size: 14px; cursor: pointer;
 	}
+	.sub-btn:hover { background: #1b2a57; }
 
-	.nav-links {
-		display: flex;
-		align-items: center;
-		gap: 0.25rem;
+	dialog {
+		padding: 0; border: 0; border-radius: 24px; width: min(480px, calc(100% - 40px));
+		background: var(--color-surface); color: var(--color-ink); overflow: hidden;
+		box-shadow: 0 30px 80px -30px rgba(14, 26, 58, 0.6);
+	}
+	dialog::backdrop { background: rgba(14, 26, 58, 0.55); backdrop-filter: blur(4px); }
+	.stripe { height: 6px; display: flex; }
+	.stripe span { flex: 1; }
+	.stripe span:nth-child(1) { background: var(--color-accent); }
+	.stripe span:nth-child(2) { background: var(--color-red); }
+	.stripe span:nth-child(3) { background: var(--color-blue); }
+	.close {
+		position: absolute; top: 18px; right: 18px; width: 44px; height: 44px;
+		border-radius: 12px; border: 1px solid var(--color-line); background: var(--color-surface);
+		color: var(--color-ink); display: flex; align-items: center; justify-content: center; cursor: pointer;
+	}
+	.body { padding: 36px 36px 28px; display: flex; flex-direction: column; gap: 14px; }
+	.body h2 { font-size: 30px; margin: 0; }
+	.body p { margin: 0 0 4px; color: var(--color-ink-soft); }
+	.built { border-top: 1px solid var(--color-line); padding: 12px 36px; font-family: var(--font-mono); font-size: 12px; color: var(--color-ink-soft); }
+
+	.menu-btn {
+		display: none; flex: none; width: 44px; height: 44px; border-radius: 12px; padding: 0;
+		border: 1px solid var(--color-line); background: var(--color-surface); color: var(--color-ink);
+		align-items: center; justify-content: center; cursor: pointer;
+	}
+	.menu-btn .x { display: none; }
+	.menu-open .menu-btn .bars { display: none; }
+	.menu-open .menu-btn .x { display: inline; }
+
+	@media (max-width: 900px) {
+		.inner { gap: 12px; }
+		.logo { margin-right: auto; }
+		.menu-btn { display: flex; }
+		.links {
+			display: none; position: absolute; top: 100%; left: 0; right: 0;
+			flex-direction: column; gap: 0; overflow: visible;
+			background: var(--color-ground); border-bottom: 1px solid var(--color-line);
+			padding: 8px var(--gutter) 16px; box-shadow: 0 20px 30px -24px rgba(14, 26, 58, 0.35);
+		}
+		.menu-open .links { display: flex; }
+		.links a { font-size: 16px; padding: 14px 0; border-bottom: 1px solid var(--color-line); }
+		.links a:last-child { border-bottom: 0; }
+	}
+	@media (max-width: 760px) {
+		.inner { height: 64px; }
+		.sub-btn { height: 40px; padding: 0 14px; }
+		.menu-btn { width: 40px; height: 40px; }
 	}
 </style>

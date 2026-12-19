@@ -25,3 +25,24 @@ export const CATEGORIES = {
 } as const;
 
 export type CategorySlug = keyof typeof CATEGORIES;
+
+// Maps a category slug to the tag colour set defined in global.css
+export const CATEGORY_TAG = {
+	personal: 'personal',
+	'work-systems': 'work',
+	'hobby-projects': 'hobby',
+	'reading-list': 'reading',
+	'watching-list': 'watching',
+} as const;
+
+export const NAV_ITEMS = [
+	{ label: 'All Writings', href: '/writings/' },
+	{ label: 'Reading List', href: '/category/reading-list/' },
+	{ label: 'Watching List', href: '/category/watching-list/' },
+	{ label: 'Work & Systems', href: '/category/work-systems/' },
+	{ label: 'Personal', href: '/category/personal/' },
+	{ label: 'Hobby Projects', href: '/category/hobby-projects/' },
+	{ label: 'About Me', href: '/about/' },
+];
+
+export const KIT_FORM_ACTION = 'https://app.kit.com/forms/4833546/subscriptions';

@@ -1,0 +1,33 @@
+---
+import { CATEGORIES, CATEGORY_TAG, type CategorySlug } from '../consts';
+
+interface Props {
+	category?: CategorySlug;
+}
+
+const { category } = Astro.props;
+const info = category ? CATEGORIES[category] : undefined;
+const tone = category ? CATEGORY_TAG[category] : undefined;
+---
+
+{info && tone && (
+	<span class={`tag tag-${tone}`}>{info.label}</span>
+)}
+
+<style>
+	.tag {
+		display: inline-block;
+		align-self: flex-start;
+		font-size: 12px;
+		font-weight: 600;
+		line-height: 1;
+		padding: 7px 12px;
+		border-radius: 999px;
+		white-space: nowrap;
+	}
+	.tag-reading { background: var(--tag-reading-bg); color: var(--tag-reading-ink); }
+	.tag-watching { background: var(--tag-watching-bg); color: var(--tag-watching-ink); }
+	.tag-personal { background: var(--tag-personal-bg); color: var(--tag-personal-ink); }
+	.tag-work { background: var(--tag-work-bg); color: var(--tag-work-ink); }
+	.tag-hobby { background: var(--tag-hobby-bg); color: var(--tag-hobby-ink); }
+</style>

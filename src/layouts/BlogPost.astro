@@ -1,17 +1,44 @@
 ---
 import { Image } from 'astro:assets';
-import type { CollectionEntry } from 'astro:content';
+import { getCollection, type CollectionEntry } from 'astro:content';
+import type { MarkdownHeading } from 'astro';
+import avatar from '../assets/nishat.png';
 import BaseHead from '../components/BaseHead.astro';
+import CategoryTag from '../components/CategoryTag.astro';
 import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
+import PostRow from '../components/PostRow.astro';
 import { CATEGORIES } from '../consts';
 
-type Props = CollectionEntry<'blog'>['data'];
+type Props = CollectionEntry<'blog'>['data'] & { headings?: MarkdownHeading[]; postId?: string };
 
-const { title, description, pubDate, updatedDate, heroImage, category, canonicalURL, noindex } = Astro.props;
+const { title, description, pubDate, updatedDate, heroImage, category, canonicalURL, noindex, headings = [], postId } =
+	Astro.props;
 
 const categoryInfo = category ? CATEGORIES[category] : undefined;
+// Reading and Watching lists use the link-list layout, everything else the story layout
+const isList = category === 'reading-list' || category === 'watching-list';
+const toc = headings.filter((h) => h.depth === 2);
+
+const related = category
+	? (await getCollection('blog'))
+			.filter((p) => p.data.category === category && p.id !== postId)
+			.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+			.slice(0, 3)
+	: [];
+
+const listAll = category
+	? (await getCollection('blog'))
+			.filter((p) => p.data.category === category)
+			.sort((a, b) => a.data.pubDate.valueOf() - b.data.pubDate.valueOf())
+	: [];
+const idx = listAll.findIndex((p) => p.id === postId);
+const prev = idx > 0 ? listAll[idx - 1] : undefined;
+const next = idx >= 0 && idx < listAll.length - 1 ? listAll[idx + 1] : undefined;
+const pageUrl = Astro.url.href;
+const shareX = `https://twitter.com/intent/tweet?url=${encodeURIComponent(pageUrl)}&text=${encodeURIComponent(title)}`;
+const shareLi = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(pageUrl)}`;
 
 const schema = {
 	'@context': 'https://schema.org',
@@ -42,120 +69,201 @@ const schema = {
 	</head>
 	<body>
 		<Header />
+		{isList && <div class="progress"><div id="progress-bar"></div></div>}
 		<main>
-			<article>
-				<header class="post-header">
-					<div class="meta">
-						<FormattedDate date={pubDate} />
-						{updatedDate && (
-							<span class="updated">
-								&middot; Updated <FormattedDate date={updatedDate} />
+			<header class:list={['head', { story: !isList }]}>
+				<span class="mono crumbs">
+					<a href="/">Home</a> /{' '}
+					{categoryInfo ? <a href={`/category/${category}/`}>{categoryInfo.label}</a> : <a href="/writings/">Writing</a>}
+				</span>
+				<h1>{title}</h1>
+				{description && <p class="lede">{description}</p>}
+				<div class="byline">
+					<div class="who">
+						<Image src={avatar} alt="" width={44} height={44} class="by-photo" />
+						<div>
+							<strong>Nishat Shahriyar</strong>
+							<span class="mono when">
+								<FormattedDate date={pubDate} />{updatedDate && <> · Updated <FormattedDate date={updatedDate} /></>}
 							</span>
-						)}
+						</div>
 					</div>
-					<h1>{title}</h1>
-					{description && <p class="description">{description}</p>}
-				</header>
-
-				{heroImage && (
-					<div class="hero-image">
-						<Image width={680} height={360} src={heroImage} alt="" />
-					</div>
-				)}
-
-				<div class="prose">
-					<slot />
+					<span class="share">
+							<a href={shareX} target="_blank" rel="noopener" aria-label="Share on X"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20" /></svg></a>
+							<a href={shareLi} target="_blank" rel="noopener" aria-label="Share on LinkedIn" class="in">in</a>
+							<button type="button" aria-label="Copy link" class="copy" data-copy={pageUrl}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1" /><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1" /></svg></button>
+						</span>
 				</div>
+			</header>
 
-				{categoryInfo && (
-					<footer class="post-category">
-						<span class="label">Category</span>
-						<a href={`/category/${category}/`}>{categoryInfo.label}</a>
-					</footer>
-				)}
-			</article>
+			{heroImage && (
+				<div class="wrap hero-wrap">
+					<Image src={heroImage} alt="" width={1200} height={isList ? 514 : 600} class="hero" loading="eager" />
+				</div>
+			)}
+
+			{isList ? (
+				<div class="wrap list-layout">
+					{toc.length > 1 && (
+						<aside class="toc" aria-label="In this issue">
+							<span class="mono">In this issue</span>
+							{toc.map((h, i) => (
+								<a href={`#${h.slug}`} data-sec={h.slug} class:list={{ on: i === 0 }}>
+									<span class="mono n">{String(i + 1).padStart(2, '0')}</span>
+									<span class="t">{h.text}</span>
+								</a>
+							))}
+						</aside>
+					)}
+					<article class="prose reading">
+						<slot />
+					</article>
+				</div>
+			) : (
+				<article class="prose story-body">
+					<slot />
+				</article>
+			)}
+
+			<section class="wrap author-wrap">
+				<div class="share-row">
+						<span class="mono">Share this {isList ? 'issue' : 'post'}</span>
+						<span class="share">
+							<a href={shareX} target="_blank" rel="noopener" aria-label="Share on X"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20" /></svg></a>
+							<a href={shareLi} target="_blank" rel="noopener" aria-label="Share on LinkedIn" class="in">in</a>
+							
+						</span>
+					</div>
+				<div class="author">
+					<Image src={avatar} alt="Nishat Shahriyar" width={72} height={72} class="a-photo" />
+					<div>
+						<strong>Nishat Shahriyar</strong>
+						<p>
+							WordPress SaaS marketer by day, newsletter person by night. I lead product marketing for
+							Fluent Forms, Ninja Tables and FluentPlayer, and write from Sylhet, Bangladesh.
+						</p>
+						<span class="soc">
+							<a href="https://x.com/rednishat" target="_blank" rel="noopener">X</a>
+							<a href="https://www.linkedin.com/in/nishatshahriyar/" target="_blank" rel="noopener">LinkedIn</a>
+							<a href="https://bsky.app/profile/rednishat.bsky.social" target="_blank" rel="noopener">Bluesky</a>
+						</span>
+					</div>
+				</div>
+			</section>
+
+			{(prev || next) && (
+				<nav class="wrap pn" aria-label="Previous and next posts">
+					{prev ? (
+						<a href={`/${prev.id}/`} class="pn-card">
+							<span class="mono">← Previous{isList ? ' monthly recap' : ' post'}</span>
+							<span class="pn-t">{prev.data.title}</span>
+						</a>
+					) : <span />}
+					{next ? (
+						<a href={`/${next.id}/`} class="pn-card right">
+							<span class="mono">Next{isList ? ' monthly recap' : ' post'} →</span>
+							<span class="pn-t">{next.data.title}</span>
+						</a>
+					) : <span />}
+				</nav>
+			)}
+
+			{related.length > 0 && categoryInfo && (
+				<section class="wrap more">
+					<span class="mono">More from {categoryInfo.label}</span>
+					{related.map((p) => <PostRow post={p} />)}
+				</section>
+			)}
 		</main>
 		<Footer />
+
+		<script>
+				const bar = document.getElementById('progress-bar');
+				const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.toc a[data-sec]'));
+				const heads = links
+					.map((a) => document.getElementById(a.dataset.sec ?? ''))
+					.filter((el): el is HTMLElement => Boolean(el));
+				function onScroll() {
+					const max = document.documentElement.scrollHeight - window.innerHeight;
+					if (bar) bar.style.width = `${Math.min(100, (window.scrollY / Math.max(1, max)) * 100)}%`;
+					let cur = 0;
+					heads.forEach((el, i) => {
+						if (el.getBoundingClientRect().top <= 140) cur = i;
+					});
+					links.forEach((a, i) => a.classList.toggle('on', i === cur));
+				}
+				document.addEventListener('scroll', onScroll, { passive: true });
+				window.addEventListener('resize', onScroll);
+				onScroll();
+		</script>
+			<script>
+			document.querySelectorAll<HTMLButtonElement>('button.copy').forEach((b) => {
+				b.addEventListener('click', async () => {
+					try { await navigator.clipboard.writeText(b.dataset.copy ?? location.href); b.setAttribute('aria-label', 'Link copied'); } catch {}
+				});
+			});
+		</script>
 	</body>
 </html>
 
 <style>
-	.post-header {
-		margin-bottom: 2rem;
-		padding-bottom: 1.5rem;
-		border-bottom: 1px solid var(--border);
-	}
+	.progress { position: sticky; top: 72px; z-index: 15; height: 3px; background: var(--color-line); }
+	#progress-bar { height: 3px; width: 0; background: var(--color-accent); }
 
-	.meta {
-		font-size: 0.875rem;
-		color: var(--text-muted);
-		margin-bottom: 0.75rem;
-	}
+	.head { max-width: 880px; margin: 0 auto; padding: 56px var(--gutter) 36px; display: flex; flex-direction: column; gap: 22px; }
+	.head.story { align-items: stretch; text-align: center; max-width: 820px; padding-top: 64px; padding-bottom: 40px; }
+	.head h1 { font-size: 52px; line-height: 1.08; letter-spacing: -0.03em; margin: 0; }
+	.crumbs a { color: inherit; }
+	.lede { font-size: 20px; line-height: 1.55; color: var(--color-ink-soft); margin: 0; max-width: 680px; }
+	.byline { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; text-align: left; width: 100%; }
+	.who { display: flex; align-items: center; gap: 12px; }
+	.share { display: flex; gap: 8px; }
+	.share a, .share button { width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--color-line); background: var(--color-surface); color: var(--color-ink); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; cursor: pointer; padding: 0; }
+	.share a:hover, .share button:hover { text-decoration: none; border-color: var(--color-ink); }
+	.share-row { max-width: 760px; margin: 0 auto 20px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; border-top: 1px solid var(--color-line); padding-top: 22px; }
+	.pn { display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; padding-bottom: 56px; }
+	.pn-card { flex: 1 1 320px; max-width: 540px; border: 1px solid var(--color-line); background: var(--color-surface); border-radius: 18px; padding: 22px 24px; display: flex; flex-direction: column; gap: 8px; color: var(--color-ink); }
+	.pn-card:hover { text-decoration: none; border-color: var(--color-ink); }
+	.pn-card.right { align-items: flex-end; text-align: right; margin-left: auto; }
+	.pn-t { font-family: var(--font-display); font-weight: 600; font-size: 20px; line-height: 1.3; }
+	.pn .mono { font-size: 12px; }
+	.head:not(.story) .byline { border-top: 1px solid var(--color-line); border-bottom: 1px solid var(--color-line); padding: 16px 0; }
+	.byline :global(.by-photo) { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
+	.byline strong { display: block; font-size: 15px; line-height: 1.3; }
+	.when { display: block; font-size: 12px; text-transform: none; letter-spacing: 0; }
 
-	.updated {
-		font-style: italic;
-	}
+	.hero-wrap { padding-bottom: 56px; }
+	.hero-wrap :global(.hero) { width: 100%; border-radius: var(--radius-lg); object-fit: cover; display: block; }
 
-	.post-header h1 {
-		font-size: 2rem;
-		line-height: 1.2;
-		margin-bottom: 0.75rem;
+	.list-layout { display: flex; gap: 56px; align-items: flex-start; padding-bottom: 72px; }
+	.toc {
+		flex: 0 0 280px; position: sticky; top: 100px; max-height: calc(100vh - 124px); overflow: auto;
+		background: var(--color-surface); border: 1px solid var(--color-line); border-radius: var(--radius-md);
+		padding: 22px; display: flex; flex-direction: column; gap: 4px;
 	}
+	.toc .mono { font-size: 12px; margin-bottom: 8px; }
+	.toc a { display: flex; gap: 10px; align-items: baseline; padding: 9px 10px; border-radius: 10px; color: var(--color-ink); font-size: 15px; font-weight: 500; line-height: 1.3; }
+	.toc a:hover { text-decoration: none; background: var(--color-band); }
+	.toc a.on { background: var(--color-ink); color: var(--color-on-ink); font-weight: 600; }
+	.toc a.on .n { color: var(--color-on-ink-soft); }
+	.toc .n { font-size: 12px; letter-spacing: 0; }
+	.reading { flex: 1; min-width: 0; max-width: var(--container-read); }
+	.reading :global(h2) { scroll-margin-top: 110px; border-bottom: 2px solid var(--color-ink); padding-bottom: 12px; margin-top: 3rem; }
+	.reading :global(h3) { margin-top: 1.75rem; }
 
-	.description {
-		font-size: 1.1rem;
-		color: var(--text-muted);
-		margin: 0;
-	}
+	.story-body { max-width: 760px; margin: 0 auto; padding: 0 var(--gutter) 64px; }
 
-	.hero-image {
-		margin-bottom: 2rem;
-	}
+	.author-wrap { padding-bottom: 56px; }
+	.author { max-width: 760px; margin: 0 auto; display: flex; gap: 20px; align-items: flex-start; background: var(--color-surface); border: 1px solid var(--color-line); border-radius: var(--radius-md); padding: 24px; }
+	.author :global(.a-photo) { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; flex: none; }
+	.author p { margin: 4px 0 10px; font-size: 16px; color: var(--color-ink-soft); line-height: 1.6; }
+	.soc { display: flex; gap: 16px; font-size: 14px; font-weight: 600; }
 
-	.hero-image img {
-		width: 100%;
-		height: auto;
-		border-radius: 8px;
-	}
+	.more { max-width: 960px; padding-bottom: 64px; }
 
-	.prose {
-		line-height: 1.8;
+	@media (max-width: 960px) {
+		.list-layout { flex-direction: column; }
+		.toc { position: static; flex-basis: auto; width: 100%; max-height: none; }
 	}
-
-	.post-category {
-		display: flex;
-		align-items: center;
-		gap: 0.75rem;
-		margin-top: 3rem;
-		padding-top: 1.25rem;
-		border-top: 1px solid var(--border);
-		font-size: 0.875rem;
-	}
-
-	.post-category .label {
-		font-size: 0.8rem;
-		font-weight: 600;
-		text-transform: uppercase;
-		letter-spacing: 0.08em;
-		color: var(--text-muted);
-	}
-
-	.post-category a {
-		padding: 0.2rem 0.75rem;
-		border: 1px solid var(--border);
-		border-radius: 999px;
-		color: var(--text);
-		text-decoration: none;
-	}
-
-	.post-category a:hover {
-		color: var(--accent);
-		border-color: var(--accent);
-	}
-
-	@media (max-width: 680px) {
-		.post-header h1 {
-			font-size: 1.625rem;
-		}
-	}
+	@media (max-width: 760px) { .head h1 { font-size: 34px; } }
 </style>

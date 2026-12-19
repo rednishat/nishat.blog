@@ -53,7 +53,7 @@ heroImage: '../../assets/img.jpg' # optional — path relative to the post file
 
 CSS variable palette: `--accent`, `--accent-hover`, `--bg`, `--bg-subtle`, `--text`, `--text-muted`, `--border`, `--code-bg`, `--box-shadow`.
 
-**Fonts:** Local Atkinson Hyperlegible (regular + bold `.woff`) via Astro's font API — `var(--font-atkinson)`.
+**Fonts (redesign):** Inter (`--font-body`), Space Grotesk (`--font-display`), JetBrains Mono (`--font-mono`), self-hosted at build via Astro's font API with `fontProviders.google()` (configured in `astro.config.mjs`, rendered by `<Font>` in `BaseHead.astro`). No runtime Google Fonts requests. Old Atkinson files remain in `src/assets/fonts/` unused.
 
 **Site constants:** `src/consts.ts` — `SITE_TITLE`, `SITE_DESCRIPTION`.
 

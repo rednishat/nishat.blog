@@ -1,14 +1,30 @@
 ---
+import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
+import avatar from '../assets/nishat.png';
 import BaseHead from '../components/BaseHead.astro';
+import CategoryTag from '../components/CategoryTag.astro';
 import Footer from '../components/Footer.astro';
-import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
+import PostRow from '../components/PostRow.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 
-const posts = (await getCollection('blog'))
-	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
-	.slice(0, 10);
+const all = (await getCollection('blog')).sort(
+	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+const recent = all.slice(0, 8);
+const featured = ['reading-list', 'watching-list']
+	.map((c) => all.find((p) => p.data.category === c))
+	.filter((p): p is NonNullable<typeof p> => Boolean(p));
+
+const featuredDate = featured[0]?.data.pubDate;
+
+const newsletters = [
+	{ cadence: 'WEEKLY', name: 'Weekly NishIsHere', blurb: 'My main weekly newsletter. 100+ issues so far.', url: 'nishishere.com', href: 'https://nishishere.com' },
+	{ cadence: 'WEEKLY', name: 'WP More', blurb: 'WordPress news, plugins and people.', url: 'wpmore.net', href: 'https://wpmore.net' },
+	{ cadence: 'WEEKLY', name: 'HighDegree* Marketing', blurb: 'SEO and AI-assisted marketing.', url: 'serplabseo.com', href: 'https://serplabseo.com' },
+	{ cadence: 'বাংলা', name: 'NishNama', blurb: 'My Bangla blog, with Bangla versions of my newsletter and monthly posts.', url: 'nishnama.com', href: 'https://nishnama.com' },
+];
 ---
 
 <!doctype html>
@@ -19,132 +35,137 @@ const posts = (await getCollection('blog'))
 	<body>
 		<Header />
 		<main>
-			<section class="intro">
-				<h1>Hi, I'm Nishat.</h1>
-				<p class="tagline">
-					I write about things I find interesting — technology, ideas, and whatever else is on my mind.
-				</p>
+			<section class="wrap hero">
+				<div class="copy">
+					<h1>
+						Hi, I'm Nishat.<br />
+						I write about things I find interesting: technology, ideas, and whatever else is on my{' '}<mark>mind.</mark>
+					</h1>
+					<p class="bio">
+						WordPress SaaS marketer by day, newsletter person by night. My passion is Content Marketing
+						through strategy and System Thinking. I love exploring new ideas and meeting new people who
+						are always curious. When I’m not writing or exploring what’s new in tech, I love spending
+						time with my family.
+					</p>
+					<div class="actions">
+						<a class="btn btn-primary" href="/writings/">Read the latest writing</a>
+						<a class="btn" href="/about/">More about me</a>
+					</div>
+				</div>
+				<div class="photo">
+					<span class="ring"></span>
+					<Image src={avatar} alt="Nishat Shahriyar" width={760} height={760} loading="eager" />
+				</div>
 			</section>
 
-			{posts.length > 0 && (
-				<section class="recent-posts">
-					<h2>Recent Writing</h2>
-					<ul>
-						{posts.map((post) => (
-							<li>
-								<a href={`/${post.id}/`}>
-									<span class="post-title">{post.data.title}</span>
-									<span class="post-date">
-										<FormattedDate date={post.data.pubDate} />
-									</span>
-								</a>
-								{post.data.description && (
-									<p class="post-desc">{post.data.description}</p>
+			{featured.length > 0 && (
+				<section class="wrap block">
+					<div class="head">
+						<h2>Latest posts</h2>
+						{featuredDate && (
+							<span class="mono pub">Published {featuredDate.toLocaleDateString('en-us', { year: 'numeric', month: 'short', day: 'numeric' })}</span>
+						)}
+					</div>
+					<div class="cards">
+						{featured.map((post) => (
+							<a class="card" href={`/${post.id}/`}>
+								{post.data.heroImage && (
+									<Image src={post.data.heroImage} alt="" width={1200} height={675} class="cover" />
 								)}
-							</li>
+								<div class="meta">
+									<CategoryTag category={post.data.category} />
+									<h3>{post.data.title}</h3>
+								</div>
+							</a>
 						))}
-					</ul>
-					<a href="/writings" class="all-posts-link">All posts &rarr;</a>
+					</div>
 				</section>
 			)}
+
+			<section class="wrap block">
+				<div class="head">
+					<h2>Recent writing</h2>
+					<a href="/writings/" class="all">All posts →</a>
+				</div>
+				<div>{recent.map((post) => <PostRow post={post} />)}</div>
+			</section>
+
+			<section class="wrap block">
+				<span class="mono">Where else I write</span>
+				<h2 class="sec-title">I also write four newsletters.</h2>
+				<div class="letters">
+					{newsletters.map((n) => (
+						<a class="letter" href={n.href} target="_blank" rel="noopener">
+							<span class="cad mono">{n.cadence}</span>
+							<h3>{n.name}</h3>
+							<p>{n.blurb}</p>
+							<span class="url">{n.url}</span>
+						</a>
+					))}
+				</div>
+			</section>
+
+			<section class="wrap block strip-wrap">
+				<div class="strip">
+					<Image src={avatar} alt="Nishat Shahriyar" width={168} height={168} class="strip-photo" />
+					<div class="strip-body">
+						<h2>Product Marketer | Leading Product Marketing at WPManageNinja</h2>
+						<p>
+							I lead product marketing for Fluent Forms, Ninja Tables and FluentPlayer. Outside work I
+							write about SEO, AI-assisted marketing, systems thinking and the creator economy.
+						</p>
+						<div class="actions">
+							<a class="btn" href="https://x.com/rednishat" target="_blank" rel="noopener">X / Twitter</a>
+							<a class="btn" href="https://www.linkedin.com/in/nishatshahriyar/" target="_blank" rel="noopener">LinkedIn</a>
+							<a class="btn" href="https://bsky.app/profile/rednishat.bsky.social" target="_blank" rel="noopener">Bluesky</a>
+						</div>
+					</div>
+				</div>
+			</section>
 		</main>
 		<Footer />
 	</body>
 </html>
 
 <style>
-	.intro {
-		padding-bottom: 2.5rem;
-		border-bottom: 1px solid var(--border);
-		margin-bottom: 2.5rem;
-	}
+	.hero { display: flex; flex-wrap: wrap; gap: 56px; align-items: center; padding-top: 80px; padding-bottom: 64px; }
+	.copy { flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+	h1 { font-size: 60px; line-height: 1.05; margin: 0; font-weight: 700; }
+	mark { background: linear-gradient(transparent 58%, var(--color-accent) 58%); padding: 0 4px; color: inherit; }
+	.bio { font-size: 19px; line-height: 1.65; color: var(--color-ink-soft); max-width: 560px; margin: 0; }
+	.actions { display: flex; gap: 12px; flex-wrap: wrap; }
+	.photo { position: relative; flex: 1 1 340px; max-width: 400px; aspect-ratio: 1; margin: 0 auto; }
+	.photo :global(img) { position: relative; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
+	.ring { position: absolute; inset: 0; border-radius: 50%; border: 3px solid var(--color-accent); transform: translate(14px, 14px); }
 
-	.intro h1 {
-		margin-bottom: 0.75rem;
-	}
+	.block { padding-top: 24px; padding-bottom: 80px; }
+	.head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+	.head h2, .sec-title { font-size: 36px; margin: 0; }
+	.sec-title { margin: 10px 0 28px; }
+	.pub { text-transform: none; letter-spacing: 0; }
+	.all { font-weight: 600; font-size: 15px; }
 
-	.tagline {
-		font-size: 1.1rem;
-		color: var(--text-muted);
-		margin: 0;
-		max-width: 520px;
-	}
+	.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 24px; }
+	.card { background: var(--color-surface); border: 1px solid var(--color-line); border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; color: var(--color-ink); }
+	.card:hover { text-decoration: none; border-color: var(--color-ink); }
+	.card :global(.cover) { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 0; display: block; }
+	.meta { padding: 26px 28px 28px; display: flex; flex-direction: column; gap: 12px; }
+	.meta h3 { font-size: 26px; line-height: 1.2; margin: 0; letter-spacing: -0.015em; }
 
-	.recent-posts h2 {
-		font-size: 0.8rem;
-		text-transform: uppercase;
-		letter-spacing: 0.1em;
-		color: var(--text-muted);
-		margin-bottom: 1.5rem;
-		font-weight: 600;
-	}
+	.letters { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 20px; }
+	.letter { border: 1.5px solid var(--color-ink); border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 10px; background: var(--color-surface); color: var(--color-ink); }
+	.letter:hover { text-decoration: none; background: var(--color-band); }
+	.cad { font-size: 12px; letter-spacing: 0.06em; }
+	.letter h3 { margin: 0; font-size: 22px; }
+	.letter p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--color-ink-soft); flex-grow: 1; }
+	.url { font-size: 14px; font-weight: 600; color: var(--color-link); }
 
-	ul {
-		list-style: none;
-		margin: 0;
-		padding: 0;
-		display: flex;
-		flex-direction: column;
-		gap: 0.25rem;
-	}
+	.strip-wrap { padding-top: 0; }
+	.strip { display: flex; gap: 40px; align-items: center; border-top: 1px solid var(--color-line); padding-top: 64px; flex-wrap: wrap; }
+	.strip :global(.strip-photo) { width: 168px; height: 168px; border-radius: 28px; object-fit: cover; flex: none; }
+	.strip-body { flex: 1 1 420px; display: flex; flex-direction: column; gap: 14px; }
+	.strip-body h2 { font-size: 30px; margin: 0; }
+	.strip-body p { margin: 0; color: var(--color-ink-soft); max-width: 720px; }
 
-	li {
-		margin: 0;
-	}
-
-	li a {
-		display: flex;
-		align-items: baseline;
-		justify-content: space-between;
-		gap: 1rem;
-		padding: 0.6rem 0;
-		text-decoration: none;
-		color: var(--text);
-		border-bottom: 1px solid transparent;
-	}
-
-	li a:hover {
-		color: var(--accent);
-		text-decoration: none;
-	}
-
-	li a:hover .post-date {
-		color: var(--accent);
-	}
-
-	.post-title {
-		font-weight: 500;
-	}
-
-	.post-date {
-		font-size: 0.875rem;
-		color: var(--text-muted);
-		white-space: nowrap;
-		flex-shrink: 0;
-	}
-
-	.post-desc {
-		font-size: 0.9rem;
-		color: var(--text-muted);
-		margin: 0.1rem 0 0.75rem 0;
-	}
-
-	.all-posts-link {
-		display: inline-block;
-		margin-top: 1.5rem;
-		font-size: 0.9rem;
-		font-weight: 500;
-		color: var(--accent);
-	}
-
-	.all-posts-link:hover {
-		text-decoration: underline;
-	}
-
-	@media (max-width: 500px) {
-		li a {
-			flex-direction: column;
-			gap: 0.1rem;
-		}
-	}
+	@media (max-width: 760px) { h1 { font-size: 40px; } .hero { padding-top: 40px; } }
 </style>
