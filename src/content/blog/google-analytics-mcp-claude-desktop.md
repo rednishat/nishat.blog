@@ -124,3 +124,19 @@ The OAuth app I created is in Testing mode. Google can expire that login after a
 The login also uses a read-only scope. The connection can read reports, and it cannot change anything in the account. For asking questions about traffic, read-only is the right level of access.
 
 None of the failures in this setup came from the server itself. A blocked shared login, a waiting Terminal process, one extra brace, and a prompt that left room for the browser cost me the time. Each fix was small once I could see the actual error.
+
+## Update, 20 December 2026: the permanent fix for the seven-day expiry
+
+Eleven days after I published this post, the login expired and the browser sign-in got blocked. Adding myself as a test user did not help. In Testing mode, Google expires the login after about seven days for everyone, test users included.
+
+The fix was moving my OAuth app from Testing to Production. I did not need full Google verification for personal use. I only needed a homepage link and a privacy policy link on the Branding page.
+
+1. In Google Cloud Console, I opened the project that holds my Desktop OAuth client, then **Google Auth Platform** and **Branding**.
+2. I added my homepage, a [privacy policy page](https://iamnishat.wordpress.com/privacy-policy/) I published for this tool, and the matching authorized domains, then saved. Google’s [OAuth app branding guide](https://support.google.com/cloud/answer/15549049) lists what each field needs.
+3. Under **Audience**, I clicked **Publish app**. The status changed to **In production**.
+4. I signed in one last time with the same ADC command from this post, using my downloaded client file. Google showed an unverified-app warning, which I expected for my own personal app, and I continued through it.
+5. I set the quota project again, restarted Claude Desktop, and asked it to list my accounts with the `get_account_summaries` tool. It worked.
+
+One thing nearly stopped me. My client file was no longer in the top level of Downloads, so my first sign-in attempt ran without it and Google blocked it. I found the file in a subfolder with a quick `find` search in Terminal and used its full path in the command.
+
+Now the login should stay valid. It can still break if I revoke access, change my Google password, or leave it unused for about six months. The weekly sign-in is gone.
