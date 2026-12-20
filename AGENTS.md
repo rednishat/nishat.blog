@@ -28,7 +28,7 @@ No test runner or linter is configured.
 Astro v7 static blog with MDX support. No UI framework (React/Vue/etc.) — all components are `.astro` files. No Tailwind — vanilla CSS only.
 
 **Pages:**
-- `/` — `src/pages/index.astro` (hero, newest Reading + Watching issue cards, 8 recent posts, newsletters)
+- `/` — `src/pages/index.astro` (hero, "Latest posts" = 2 newest posts of any category as cards, "Recent writing" = the next 8, newsletters; both lists are sorted by `pubDate` and refresh automatically on every build)
 - `/writings/` — `src/pages/writings/index.astro` (full post listing; there is no `/blog`)
 - `/category/[category]/` — `src/pages/category/[category].astro` (noindex, excluded from sitemap)
 - `/404` — `src/pages/404.astro` (custom, noindex)

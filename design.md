@@ -58,7 +58,7 @@ Category tag colours: `--tag-reading-*` (blue), `--tag-watching-*` (red), `--tag
 
 ## Pages
 
-- `/` hero (headline with yellow `<mark>`, avatar), Latest posts (newest Reading + Watching issue as cards), Recent writing (8 rows), four newsletters, profile strip.
+- `/` hero (headline with yellow `<mark>`, avatar), Latest posts (2 newest posts of any category as cards), Recent writing (the next 8 rows; both auto-update by `pubDate`), four newsletters, profile strip.
 - `/about/` hero, "My WordCamp journey" card, bio, stats, timeline, Say hi (`#say-hi`), subscribe (`#subscribe`). Contains the Person JSON-LD.
 - `/writings/` all posts, `/category/[category]/` per-category lists (noindex, not in sitemap).
 - `/404` custom 404 (noindex).
