@@ -6,6 +6,7 @@ import Header from '../components/Header.astro';
 import CategoryTag from '../components/CategoryTag.astro';
 import { SITE_TITLE } from '../consts';
 import avatar from '../assets/nishat.png';
+import aboutPhoto from '../assets/nishat-about.webp';
 
 const trips = [
 	{ year: '2023', country: 'Bangladesh', name: 'WordCamp Sylhet 2023', note: 'My first WordCamp.', href: '', color: 'var(--color-accent)' },
@@ -120,7 +121,7 @@ const schema = {
 						<a class="btn" href="#say-hi">Say hi</a>
 					</div>
 				</div>
-				<div class="photo"><i class="dot"></i><i class="sq"></i><Image src={avatar} alt="Nishat Shahriyar" width={800} height={800} loading="eager" /></div>
+				<div class="photo"><i class="dot"></i><i class="sq"></i><Image src={aboutPhoto} alt="Nishat Shahriyar at AuthLab Connect 2024" width={800} height={800} loading="eager" /></div>
 			</section>
 
 			<section class="wrap story">

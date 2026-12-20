@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import avatar from '../assets/nishat.png';
+import heroPhoto from '../assets/nishat-hero.webp';
 import BaseHead from '../components/BaseHead.astro';
 import CategoryTag from '../components/CategoryTag.astro';
 import Footer from '../components/Footer.astro';
@@ -12,10 +13,10 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 const all = (await getCollection('blog')).sort(
 	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 );
-const recent = all.slice(0, 8);
-const featured = ['reading-list', 'watching-list']
-	.map((c) => all.find((p) => p.data.category === c))
-	.filter((p): p is NonNullable<typeof p> => Boolean(p));
+// "Latest posts" cards = the 2 newest posts of any category; "Recent writing" = the next 8.
+// Both update automatically on every build as new posts are published.
+const featured = all.slice(0, 2);
+const recent = all.slice(2, 10);
 
 const featuredDate = featured[0]?.data.pubDate;
 
@@ -54,7 +55,7 @@ const newsletters = [
 				</div>
 				<div class="photo">
 					<span class="ring"></span>
-					<Image src={avatar} alt="Nishat Shahriyar" width={760} height={760} loading="eager" />
+					<Image src={heroPhoto} alt="Nishat Shahriyar" width={760} height={760} loading="eager" />
 				</div>
 			</section>
 
