@@ -1,1 +1,260 @@
-LS0tCnRpdGxlOiAnSSBnYXZlIG15IGZpdmUgQUkgYXNzaXN0YW50cyBvbmUgc2hhcmVkIGJyYWluLiBIZXJlIGlzIGhvdyB5b3UgY2FuIGRvIGl0IHRvby4nCmRlc2NyaXB0aW9uOiAnSSB1c2UgTXVzZSwgQ2xhdWRlLCBDaGF0R1BULCBHcm9rLCBhbmQgR2VtaW5pLiBIZXJlIGlzIHRoZSBzaW1wbGUgTm90aW9uIHN5c3RlbSBJIGJ1aWx0IHNvIGFsbCBmaXZlIHNoYXJlIG9uZSBtZW1vcnksIHN0ZXAgYnkgc3RlcCwgd2l0aCBjb3B5LXBhc3RlIHByb21wdHMuJwpwdWJEYXRlOiAnRGVjIDIxIDIwMjYnCmNhdGVnb3J5OiAnd29yay1zeXN0ZW1zJwpoZXJvSW1hZ2U6ICcuLi8uLi9hc3NldHMvc2hhcmVkLWJyYWluLWZvci1teS1haS1hc3Npc3RhbnRzLndlYnAnCi0tLQoKSSB1c2UgTXVzZSwgQ2xhdWRlLCBDaGF0R1BULCBHcm9rLCBhbmQgR2VtaW5pLiBFYWNoIG9uZSBpcyBnb29kIGF0IGRpZmZlcmVudCB3b3JrLCBhbmQgZWFjaCBvbmUgZm9yZ2V0cyB3aGF0IHRoZSBvdGhlcnMga25vdy4gSSB0b2xkIENsYXVkZSBhYm91dCBhIHByb2plY3Qgb24gTW9uZGF5LCBhbmQgb24gVHVlc2RheSBDaGF0R1BUIGtuZXcgbm90aGluZyBhYm91dCBpdCwgc28gSSBjb3B5LXBhc3RlZCB0aGUgc2FtZSBiYWNrZ3JvdW5kIGludG8gY2hhdCBhZnRlciBjaGF0LiBJIHdhcyB0aGUgbWVzc2VuZ2VyIGJldHdlZW4gbXkgb3duIGFzc2lzdGFudHMsIHNvIEkgYnVpbHQgdGhlbSBvbmUgc2hhcmVkIGJyYWluIGluIE5vdGlvbi4gVGhpcyBwb3N0IHNob3dzIHlvdSBob3cgdG8gYnVpbGQgeW91cnMsIHN0ZXAgYnkgc3RlcCwgd2l0aCBwcm9tcHRzIHlvdSBjYW4gY29weSBhbmQgcGFzdGUuCgoqKlRMO0RSKioKCi0gSSB1c2UgZml2ZSBBSSBhc3Npc3RhbnRzLCBhbmQgbm9uZSBvZiB0aGVtIGtuZXcgd2hhdCB0aGUgb3RoZXJzIGhhZCBkb25lLgotIEkgZml4ZWQgdGhpcyB3aXRoIG9uZSBOb3Rpb24gcGFnZSB0aGF0IGFsbCBmaXZlIGNhbiByZWFkIGFuZCB3cml0ZS4KLSBNdXNlIGFuZCBDbGF1ZGUgc2F2ZSBhIHNob3J0IG5vdGUgYWJvdXQgbXkgZGF5IGV2ZXJ5IG5pZ2h0LCBhbmQgdGhlIG90aGVyIHRocmVlIHNhdmUgb24gZGF5cyBJIHVzZSB0aGVtLgotIFRoZSBuZXh0IGRheSwgZXZlcnkgYXNzaXN0YW50IHJlYWRzIHRoZSBub3RlcyBiZWZvcmUgaXQgc3RhcnRzIHdvcmsuCi0gWW91IG5lZWQgTm90aW9uLCBhdCBsZWFzdCB0d28gQUkgYXNzaXN0YW50cywgYW5kIGFib3V0IDMwIG1pbnV0ZXMuCgojIyBUaGUgaWRlYSwgaW4gcGxhaW4gd29yZHMKClRoaW5rIG9mIGEgbm90ZWJvb2sgb24gYSB0YWJsZS4gRml2ZSBwZW9wbGUgc2hhcmUgdGhlIG5vdGVib29rLgoKRXZlcnkgbmlnaHQsIGVhY2ggcGVyc29uIHdyaXRlcyBvbmUgcGFnZS4gVGhlIHBhZ2Ugc2F5cyB3aGF0IGhhcHBlbmVkIHRoYXQgZGF5LCB3aGF0IHdhcyBkZWNpZGVkLCBhbmQgd2hhdCBpcyBzdGlsbCBvcGVuLiBUaGUgbmV4dCBtb3JuaW5nLCBldmVyeW9uZSByZWFkcyB0aGUgbmV3IHBhZ2VzIGJlZm9yZSBzdGFydGluZyB3b3JrLgoKTXkgbm90ZWJvb2sgaXMgYSBOb3Rpb24gcGFnZS4gTXkgZml2ZSBwZW9wbGUgYXJlIEFJIGFzc2lzdGFudHMuCgpUaGF0IGlzIHRoZSB3aG9sZSBzeXN0ZW0uIFRoZXJlIGlzIG5vIGNvZGUuIFRoZXJlIGlzIG5vIHNlcnZlci4gSWYgeW91IGNhbiBjb3B5IGFuZCBwYXN0ZSwgeW91IGNhbiBidWlsZCB0aGlzLgoKIVtNeSBTaGFyZWQgQnJhaW4gcGFnZSBpbiBOb3Rpb24sIHdpdGggdGhlIHJ1bGVzIGZvciBhbGwgZml2ZSBhc3Npc3RhbnRzIGF0IHRoZSB0b3BdKC4uLy4uL2Fzc2V0cy9zaGFyZWQtYnJhaW4tbm90aW9uLXBhZ2Uud2VicCkKCiMjIFdoYXQgeW91IG5lZWQgYmVmb3JlIHlvdSBzdGFydAoKWW91IG5lZWQgdGhyZWUgdGhpbmdzOgoKMS4gQSBmcmVlIE5vdGlvbiBhY2NvdW50LgoyLiBBdCBsZWFzdCB0d28gQUkgYXNzaXN0YW50cy4gSSB1c2UgZml2ZSwgYnV0IHR3byBpcyBlbm91Z2ggdG8gc3RhcnQuCjMuIEFzc2lzdGFudHMgdGhhdCBjYW4gY29ubmVjdCB0byBOb3Rpb24uIE1vc3QgYmlnIG9uZXMgY2FuLiBJIGV4cGxhaW4gZWFjaCBvbmUgYmVsb3cuCgpPbmUgaG9uZXN0IG5vdGUuIE1lbnVzIGNoYW5nZSBvZnRlbiwgYW5kIHNvbWUgZmVhdHVyZXMgbmVlZCBhIHBhaWQgcGxhbi4gSWYgYSBidXR0b24gbmFtZSBpbiB0aGlzIHBvc3QgZG9lcyBub3QgbWF0Y2ggeW91ciBzY3JlZW4sIGxvb2sgZm9yIGEgc2ltaWxhciBuYW1lLiBUaGUgaWRlYSBzdGF5cyB0aGUgc2FtZS4KCiMjIFN0ZXAgMTogQ3JlYXRlIHRoZSBub3RlYm9vayBpbiBOb3Rpb24KCkZpcnN0LCBjcmVhdGUgdGhlIHBsYWNlIHdoZXJlIHRoZSBub3RlcyB3aWxsIGxpdmUuCgoxLiBPcGVuIE5vdGlvbiBhbmQgY3JlYXRlIGEgbmV3IHBhZ2UuCjIuIE5hbWUgdGhlIHBhZ2UgKipTaGFyZWQgQnJhaW4qKi4KMy4gQXQgdGhlIHRvcCBvZiB0aGUgcGFnZSwgd3JpdGUgdGhlc2UgcnVsZXMgaW4geW91ciBvd24gd29yZHM6CiAgIC0gT25lIG5vdGUgcGVyIGFzc2lzdGFudCBwZXIgZGF5LgogICAtIE5ldmVyIHdyaXRlIHBhc3N3b3JkcywgY29kZXMsIG9yIHBheW1lbnQgZGV0YWlscyBoZXJlLgogICAtIElmIHR3byBub3RlcyBkaXNhZ3JlZSwgdGhlIG5ld2VyIG5vdGUgd2lucy4KICAgLSBNeSBvd24gbm90ZXMgd2luIG92ZXIgZXZlcnkgYXNzaXN0YW50IG5vdGUuCjQuIEluc2lkZSB0aGUgcGFnZSwgdHlwZSBgL2RhdGFiYXNlYCBhbmQgY2hvb3NlICoqVGFibGUqKi4gTmFtZSBpdCAqKkRhaWx5IENvbnRleHQgTG9nKiouCgpOb3cgc2V0IHVwIHRoZSB0YWJsZSBjb2x1bW5zLiBBIHRhYmxlIGluIE5vdGlvbiBpcyBsaWtlIGEgc2ltcGxlIHNwcmVhZHNoZWV0LiBFYWNoIHJvdyBpcyBvbmUgbm90ZS4KCllvdXIgdGFibGUgbmVlZHMgZm91ciBjb2x1bW5zOgoKLSAqKk5hbWUqKiDigJQgdGhlIHRpdGxlIG9mIHRoZSBub3RlLCBmb3IgZXhhbXBsZSBgMjAyNi0xMi0xNyDigJQgQ2xhdWRlYC4KLSAqKkRhdGUqKiDigJQgdGhlIGRheSB0aGUgbm90ZSBpcyBhYm91dC4KLSAqKlNvdXJjZSoqIOKAlCB3aG8gd3JvdGUgaXQuIE1ha2UgdGhpcyBhICoqU2VsZWN0KiogY29sdW1uIGFuZCBhZGQgb25lIG9wdGlvbiBwZXIgYXNzaXN0YW50LCBwbHVzIG9uZSBmb3IgeW91cnNlbGYuCi0gKipUb3BpY3MqKiDigJQgYSBzaG9ydCBsaXN0IG9mIHdoYXQgdGhlIG5vdGUgY292ZXJzLgoKVGhhdCBpcyBhbGwuIERvIG5vdCBhZGQgbW9yZSBjb2x1bW5zLiBTaW1wbGUgaXMgYmV0dGVyIGhlcmUuCgohW1RoZSBEYWlseSBDb250ZXh0IExvZyB0YWJsZSB3aXRoIGRhdGVkIGVudHJpZXMgZnJvbSBNdXNlLCBDbGF1ZGUsIENoYXRHUFQsIEdyb2ssIGFuZCBHZW1pbmldKC4uLy4uL2Fzc2V0cy9zaGFyZWQtYnJhaW4tZGFpbHktY29udGV4dC1sb2cud2VicCkKCiMjIFN0ZXAgMjogQ29ubmVjdCBlYWNoIGFzc2lzdGFudCB0byBOb3Rpb24KCkVhY2ggYXNzaXN0YW50IG5lZWRzIHBlcm1pc3Npb24gdG8gcmVhZCBhbmQgd3JpdGUgaW4gTm90aW9uLiBUaGlzIHBlcm1pc3Npb24gc3RlcCBpcyBjYWxsZWQgY29ubmVjdGluZy4gWW91IGRvIGl0IG9uY2UgcGVyIGFzc2lzdGFudC4KClRoZSBleGFjdCBjbGlja3MgZGlmZmVyIGEgbGl0dGxlLiBUaGUgcGF0dGVybiBpcyBhbHdheXMgdGhlIHNhbWUuIE9wZW4gdGhlIGFzc2lzdGFudCdzIHNldHRpbmdzLCBmaW5kICoqQ29ubmVjdG9ycyoqIG9yICoqQ29ubmVjdGVkIEFwcHMqKiwgY2hvb3NlICoqTm90aW9uKiosIHNpZ24gaW4sIGFuZCBhcHByb3ZlIGFjY2VzcyB0byB5b3VyIHdvcmtzcGFjZS4KCkhlcmUgaXMgd2hhdCBJIGRpZCBmb3IgZWFjaCBvZiBtaW5lOgoKKipDbGF1ZGU6KiogU2V0dGluZ3MsIHRoZW4gQ29ubmVjdG9ycywgdGhlbiBOb3Rpb24uIFNpZ24gaW4gYW5kIGFwcHJvdmUuCgoqKkNoYXRHUFQ6KiogU2V0dGluZ3MsIHRoZW4gQ29ubmVjdG9ycyBvciBBcHBzLCB0aGVuIE5vdGlvbi4gU2lnbiBpbiBhbmQgYXBwcm92ZS4gT24gc29tZSBwbGFucywgY3VzdG9tIGNvbm5lY3RvcnMgbmVlZCBhIHNldHRpbmcgdHVybmVkIG9uIGZpcnN0LiBJZiB5b3UgZG8gbm90IHNlZSBOb3Rpb24sIGNoZWNrIHlvdXIgcGxhbi4KCioqR3JvazoqKiBDb25uZWN0IGFwcHMsIHRoZW4gYWRkIE5vdGlvbiBhcyBhIGN1c3RvbSBjb25uZWN0b3IuIEdyb2sgYXNrcyBmb3IgYSBzZXJ2ZXIgYWRkcmVzcy4gUGFzdGUgdGhpcyBhZGRyZXNzOiBgaHR0cHM6Ly9tY3Aubm90aW9uLmNvbS9tY3BgLiBUaGVuIHNpZ24gaW4gYW5kIGFwcHJvdmUuCgoqKkdlbWluaToqKiBUaGlzIG9uZSB0b29rIG1lIHRoZSBsb25nZXN0LCBzbyByZWFkIGNhcmVmdWxseS4gT24gYSBjb21wdXRlciwgb3BlbiBnZW1pbmkuZ29vZ2xlLmNvbS4gR28gdG8gU2V0dGluZ3MsIHRoZW4gQ29ubmVjdGVkIEFwcHMuIFVuZGVyIEN1c3RvbSBhcHBzLCBjbGljayAqKkFkZCBhIGN1c3RvbSBhcHAqKi4gUGFzdGUgdGhpcyBhZGRyZXNzOiBgaHR0cHM6Ly9tY3Aubm90aW9uLmNvbS9tY3BgLiBDbGljayBOZXh0IGFuZCBzaWduIGluIHRvIE5vdGlvbi4gSWYgYSBkaWFsb2cgb3BlbnMgYWdhaW4gd2l0aCBhbiBlbXB0eSBjaGVja2JveCwgdGljayB0aGUgY2hlY2tib3ggYW5kIGNsaWNrIENvbm5lY3QgYSBzZWNvbmQgdGltZS4gVGhhdCBzZWNvbmQgY2xpY2sgaXMgdGhlIHN0ZXAgbW9zdCBwZW9wbGUgbWlzcy4KCiFbR2VtaW5pIGNvbm5lY3RlZCB0byBOb3Rpb24gTUNQIGFzIGEgY3VzdG9tIGFwcCwgc2hvd2luZyB0aGUgRGlzY29ubmVjdCBidXR0b25dKC4uLy4uL2Fzc2V0cy9zaGFyZWQtYnJhaW4tZ2VtaW5pLW5vdGlvbi1jb25uZWN0b3Iud2VicCkKCioqTXVzZToqKiBJIGNvbm5lY3RlZCBOb3Rpb24gaW4gTXVzZSdzIGNvbm5lY3RvciBzZXR0aW5ncyBhbmQgYXBwcm92ZWQgYWNjZXNzIHRvIG15IHdvcmtzcGFjZS4KCkEgd29yZCB5b3Ugd2lsbCBzZWUgaW4gdGhlc2Ugc3RlcHMgaXMgKipNQ1AqKi4gWW91IGRvIG5vdCBuZWVkIHRvIHVuZGVyc3RhbmQgaXQgZGVlcGx5LiBNQ1AgaXMgYSBzdGFuZGFyZCB3YXkgZm9yIGFuIEFJIGFzc2lzdGFudCB0byB1c2UgYW5vdGhlciBhcHAsIGxpa2UgTm90aW9uLiBXaGVuIGFuIGFzc2lzdGFudCBhc2tzIGZvciBhbiBNQ1Agc2VydmVyIGFkZHJlc3MsIGl0IGlzIGFza2luZyB3aGVyZSB0byBrbm9jay4gRm9yIE5vdGlvbiwgdGhlIGFkZHJlc3MgaXMgdGhlIG9uZSBhYm92ZS4KCiMjIyBUZXN0IHRoZSBjb25uZWN0aW9uCgpEbyBub3Qgc2tpcCB0aGlzIHRlc3QuIEluIGVhY2ggYXNzaXN0YW50LCB0eXBlIHRoaXM6CgpgYGAKVXNpbmcgTm90aW9uLCBzZWFyY2ggZm9yICJTaGFyZWQgQnJhaW4iIGFuZCB0ZWxsIG1lIHRoZSBwYWdlIHRpdGxlLgpgYGAKCklmIHRoZSBhc3Npc3RhbnQgZmluZHMgeW91ciBwYWdlLCB0aGUgY29ubmVjdGlvbiB3b3Jrcy4gSWYgaXQgc2F5cyBpdCBjYW5ub3QsIHJlY29ubmVjdCBhbmQgYXBwcm92ZSBhY2Nlc3MgYWdhaW4uIEZpeCBvbmUgYXNzaXN0YW50IGF0IGEgdGltZS4KCiMjIFN0ZXAgMzogR2l2ZSBlYWNoIGFzc2lzdGFudCB0aGUgc2F2ZSBwcm9tcHQKCk5vdyBlYWNoIGFzc2lzdGFudCBuZWVkcyBpbnN0cnVjdGlvbnMuIEkgY2FsbCB0aGlzIHRoZSBzYXZlIHByb21wdC4gWW91IHBhc3RlIGl0IG9uY2UsIGFuZCBsYXRlciB5b3UgdHVybiBpdCBpbnRvIGEgbmlnaHRseSB0YXNrLgoKQ29weSB0aGlzIHByb21wdC4gQ2hhbmdlIHRoZSBhc3Npc3RhbnQgbmFtZSBhbmQgdGhlIHRpbWUgdG8gbWF0Y2ggeW91cnM6CgpgYGAKU2F2ZSB0b2RheSdzIGNvbnRleHQgdG8gbXkgU2hhcmVkIEJyYWluIGluIE5vdGlvbi4KCkZpbmQgdGhlICJTaGFyZWQgQnJhaW4iIHBhZ2UgYW5kIGl0cyAiRGFpbHkgQ29udGV4dCBMb2ciIGRhdGFiYXNlLgpDaGVjayBpZiBhIG5vdGUgdGl0bGVkICJZWVlZLU1NLUREIOKAlCBbQXNzaXN0YW50IE5hbWVdIiBhbHJlYWR5IGV4aXN0cyBmb3IgdG9kYXkuIElmIGl0IGV4aXN0cywgdXBkYXRlIGl0LiBJZiBub3QsIGNyZWF0ZSBpdC4gTmV2ZXIgY3JlYXRlIGEgc2Vjb25kIG5vdGUgZm9yIHRoZSBzYW1lIGRheS4KClNldCB0aGVzZSBwcm9wZXJ0aWVzOgotIE5hbWU6IFlZWVktTU0tREQg4oCUIFtBc3Npc3RhbnQgTmFtZV0KLSBEYXRlOiB0b2RheQotIFNvdXJjZTogW0Fzc2lzdGFudCBOYW1lXQotIFRvcGljczogYSBzaG9ydCBjb21tYS1zZXBhcmF0ZWQgbGlzdAoKV3JpdGUgdGhlIG5vdGUgd2l0aCBleGFjdGx5IHRoZXNlIGZvdXIgc2VjdGlvbnM6CiMjIFdoYXQgaGFwcGVuZWQKIyMgRGVjaXNpb25zCiMjIEZhY3RzIGFuZCBwcmVmZXJlbmNlcyBsZWFybmVkCiMjIE9wZW4gdGhyZWFkcwoKQmFzZSB0aGUgbm90ZSBvbiBteSBjb252ZXJzYXRpb25zIHdpdGggeW91IHRvZGF5LiBJZiBpdCB3YXMgYSBxdWlldCBkYXksIHdyaXRlIGEgc2hvcnQgbm90ZSB0aGF0IHNheXMgc28uIE1hcmsgYW55dGhpbmcgdW52ZXJpZmllZCBhcyB1bnZlcmlmaWVkLiBOZXZlciBpbmNsdWRlIHBhc3N3b3JkcywgdG9rZW5zLCBjb2Rlcywgb3IgcGF5bWVudCBkZXRhaWxzLgoKQWZ0ZXIgc2F2aW5nLCByZXBseSB3aXRoIHRoZSBOb3Rpb24gbGluayBvbmx5LgpgYGAKClJ1biB0aGlzIHByb21wdCBvbmNlIGJ5IGhhbmQgaW4gZWFjaCBhc3Npc3RhbnQuIENsaWNrICoqQWxsb3cqKiBpZiB0aGUgYXNzaXN0YW50IGFza3MgcGVybWlzc2lvbi4gVGhlbiBvcGVuIE5vdGlvbiBhbmQgY2hlY2sgdGhhdCB0aGUgbm90ZSBpcyByZWFsbHkgdGhlcmUuIFRydXN0LCBidXQgdmVyaWZ5LiBJIGNoZWNrIGZyb20gYSBzZWNvbmQgYXNzaXN0YW50LCBiZWNhdXNlIG9uZSBhc3Npc3RhbnQgc2F5aW5nICJkb25lIiBpcyBub3QgcHJvb2YuCgohW09uZSBzYXZlZCBlbnRyeSBvcGVuIGluIE5vdGlvbiwgc2hvd2luZyB0aGUgZGF0ZSwgc291cmNlLCB0b3BpY3MsIGFuZCB0aGUgZm91ciBzZWN0aW9uc10oLi4vLi4vYXNzZXRzL3NoYXJlZC1icmFpbi1ncm9rLWVudHJ5LndlYnApCgojIyMgQSBzcGVjaWFsIG5vdGUgZm9yIEdlbWluaQoKR2VtaW5pIGhhcyBhIGxpbWl0IG9uIGhvdyBtYW55IGFjdGlvbnMgaXQgY2FuIHRha2UgaW4gb25lIHJ1bi4gTXkgZmlyc3QgbG9uZyBwcm9tcHQgZmFpbGVkLiBHZW1pbmkgc2VhcmNoZWQsIHJlYWQsIGFuZCB0aGVuIHJhbiBvdXQgb2YgYWN0aW9ucyBiZWZvcmUgaXQgY291bGQgd3JpdGUuCgpUaGUgZml4IGlzIGEgc2hvcnRlciBwcm9tcHQgdGhhdCBza2lwcyB0aGUgc2VhcmNoaW5nLiBGb3IgdGhhdCwgR2VtaW5pIG5lZWRzIHlvdXIgZGF0YWJhc2UgSUQuIEFzayBhbnkgY29ubmVjdGVkIGFzc2lzdGFudDogIldoYXQgaXMgdGhlIGRhdGEgc291cmNlIElEIG9mIG15IERhaWx5IENvbnRleHQgTG9nIGRhdGFiYXNlPyIgVGhlbiB1c2UgdGhpcyBzaG9ydCB2ZXJzaW9uIGZvciBHZW1pbmk6CgpgYGAKVXNpbmcgTm90aW9uLCBzYXZlIG15IGNvbnRleHQgZm9yIHRoZSBkYXkgdGhhdCBqdXN0IGVuZGVkLiBEbyBub3Qgc2VhcmNoIGZpcnN0LgoKUXVlcnkgdGhlIERhaWx5IENvbnRleHQgTG9nIGRhdGEgc291cmNlIFtZT1VSLURBVEFCQVNFLUlEXSBmb3IgYSBwYWdlIHRpdGxlZCAiWVlZWS1NTS1ERCDigJQgR2VtaW5pIiB1c2luZyB0aGF0IGRhdGUuIElmIGl0IGV4aXN0cywgdXBkYXRlIGl0LiBPdGhlcndpc2UgY3JlYXRlIGl0IGluIHRoYXQgZGF0YSBzb3VyY2UuCgpQcm9wZXJ0aWVzOiBOYW1lICJZWVlZLU1NLUREIOKAlCBHZW1pbmkiLCBEYXRlIHRoYXQgZGF0ZSwgU291cmNlIEdlbWluaSwgVG9waWNzIGEgc2hvcnQgY29tbWEtc2VwYXJhdGVkIGxpc3QuCkJvZHksIGV4YWN0bHkgZm91ciBzZWN0aW9uczogIyMgV2hhdCBoYXBwZW5lZCAvICMjIERlY2lzaW9ucyAvICMjIEZhY3RzIGFuZCBwcmVmZXJlbmNlcyBsZWFybmVkIC8gIyMgT3BlbiB0aHJlYWRzLiBCYXNlIGl0IG9uIG15IGNvbnZlcnNhdGlvbnMgd2l0aCB5b3UgdG9kYXkuIFF1aWV0IGRheSBtZWFucyBhIGJyaWVmIGVudHJ5LiBNYXJrIHVudmVyaWZpZWQgaXRlbXMgdW52ZXJpZmllZC4gTmV2ZXIgaW5jbHVkZSBwYXNzd29yZHMsIHRva2VucywgY29kZXMsIG9yIHBheW1lbnQgZGV0YWlscy4KCkFmdGVyIHNhdmluZywgcmVwbHkgd2l0aCB0aGUgTm90aW9uIGxpbmsgb25seS4gRG8gbm90IHJlYWQgdGhlIG90aGVyIGFzc2lzdGFudHMnIGVudHJpZXMgaW4gdGhpcyBydW4uCmBgYAoKQWxzbyBvcGVuIEdlbWluaSdzIGNvbm5lY3RvciBzZXR0aW5ncyBmb3IgTm90aW9uIGFuZCBzZXQgdGhlIHdyaXRlIGFjdGlvbnMgdG8gKipBbHdheXMgYWxsb3cqKi4gSWYgeW91IGRvIG5vdCwgdGhlIG5pZ2h0bHkgcnVuIG1heSBzdG9wIGFuZCB3YWl0IGZvciB5b3UgdG8gY2xpY2sgQWxsb3cgd2hpbGUgeW91IHNsZWVwLgoKIyMgU3RlcCA0OiBHaXZlIGVhY2ggYXNzaXN0YW50IHRoZSByZWFkIHByb21wdAoKU2F2aW5nIGlzIGhhbGYgdGhlIHN5c3RlbS4gUmVhZGluZyBpcyB0aGUgb3RoZXIgaGFsZi4KClVzZSB0aGlzIHByb21wdCB3aGVuIHlvdSB3YW50IGFuIGFzc2lzdGFudCB0byBjYXRjaCB1cDoKCmBgYApDYXRjaCB1cCBvbiBteSBTaGFyZWQgQnJhaW4gaW4gTm90aW9uLiBEbyBub3Qgc2VhcmNoIGZpcnN0LgoKUXVlcnkgdGhlIERhaWx5IENvbnRleHQgTG9nIGRhdGEgc291cmNlIFtZT1VSLURBVEFCQVNFLUlEXSBhbmQgZmluZCB0aGUgbmV3ZXN0IGVudHJ5IGZyb20gZWFjaCBhc3Npc3RhbnQuIEZldGNoIG9ubHkgdGhvc2UgcGFnZXMsIG5vdGhpbmcgZWxzZS4KClRoZW4gcmVwbHkgd2l0aCBhIHNob3J0IHN1bW1hcnk6Ci0gT25lIGxpbmUgcGVyIGFzc2lzdGFudDogdGhlaXIgZGF0ZSBhbmQgdGhlIG1haW4gdGhpbmcgdGhleSByZXBvcnRlZC4KLSBUaGVuICJOZXcgZm9yIG1lOiIgZm9sbG93ZWQgYnkgYW55IGZhY3RzLCBkZWNpc2lvbnMsIG9yIG9wZW4gdGhyZWFkcyB0aGF0IGNoYW5nZSB3aGF0IHlvdSBrbm93IGFib3V0IG1lIG9yIG15IHdvcmsuCi0gSWYgYW4gYXNzaXN0YW50IGhhcyBubyBlbnRyeSBmb3IgdGhlIG1vc3QgcmVjZW50IGRhdGUgdGhlIG90aGVycyBoYXZlLCBzYXkgc28gaW4gb25lIGxpbmUuCgpEbyBub3QgY3JlYXRlIG9yIHVwZGF0ZSBhbnkgcGFnZXMgaW4gdGhpcyBydW4uCmBgYAoKS2VlcCB0aGUgcmVhZCBwcm9tcHQgc2VwYXJhdGUgZnJvbSB0aGUgc2F2ZSBwcm9tcHQuIE9uZSBqb2IgcGVyIHJ1bi4gVGhhdCBpcyB3aGF0IGtlZXBzIEdlbWluaSB1bmRlciBpdHMgbGltaXQsIGFuZCBpdCBtYWtlcyBldmVyeSBhc3Npc3RhbnQgbW9yZSByZWxpYWJsZS4KCiMjIFN0ZXAgNTogTWFrZSBpdCBydW4gZXZlcnkgbmlnaHQKCk5vdyB0dXJuIHRoZSBzYXZlIHByb21wdCBpbnRvIGEgc2NoZWR1bGVkIHRhc2sgaW4gZWFjaCBhc3Npc3RhbnQuIE1vc3QgYXNzaXN0YW50cyBoYXZlIGEgc2NoZWR1bGVkIHRhc2tzIG9yIGF1dG9tYXRpb25zIGZlYXR1cmUuIENyZWF0ZSBvbmUgdGFzayBwZXIgYXNzaXN0YW50LCBzZXQgaXQgdG8gcnVuIGRhaWx5LCBhbmQgcGFzdGUgdGhlIHNhdmUgcHJvbXB0LgoKU3RhZ2dlciB0aGUgdGltZXMuIElmIGFsbCBmaXZlIHdyaXRlIGF0IHRoZSBzYW1lIG1pbnV0ZSwgbGF0ZXIgb25lcyBjYW5ub3QgcmVhZCBlYXJsaWVyIG9uZXMuIE15IG9yZGVyIGxvb2tzIGxpa2UgdGhpcywgaW4gbXkgdGltZSB6b25lOgoKLSBNdXNlIGF0IDExOjA4cG0KLSBDbGF1ZGUgYXQgMTE6MzBwbQotIENoYXRHUFQgYXQgMTE6NTBwbQotIEdyb2sgYXQgMTI6MTBhbQotIEdlbWluaSBhdCAxMjozMGFtCgpUd28gZGV0YWlscyBtYXR0ZXIgaGVyZToKCjEuIEdyb2sgYW5kIEdlbWluaSBydW4gYWZ0ZXIgbWlkbmlnaHQuIFRoZWlyIHByb21wdCBtdXN0IHNheSAidGhlIGRheSB0aGF0IGp1c3QgZW5kZWQiLCBzbyB0aGUgbm90ZSBnZXRzIHllc3RlcmRheSdzIGRhdGUuCjIuIFBpY2sgdGltZXMgd2hlbiB5b3UgYXJlIHVzdWFsbHkgZG9uZSB3b3JraW5nLiBBIG5vdGUgc2F2ZWQgYXQgOXBtIG1pc3NlcyB5b3VyIDEwcG0gZGVjaXNpb25zLgoKSWYgeW91ciBhc3Npc3RhbnQgaGFzIG5vIHNjaGVkdWxlZCB0YXNrcywgcnVuIHRoZSBzYXZlIHByb21wdCBieSBoYW5kIGF0IHRoZSBlbmQgb2YgeW91ciBkYXkuIEl0IHRha2VzIG9uZSBtaW51dGUuIFRoZSBzeXN0ZW0gc3RpbGwgd29ya3MuCgpPbmUgaG9uZXN0IG5vdGUgZnJvbSBteSBvd24gdXNlOiBNdXNlIGFuZCBDbGF1ZGUgYXJlIG15IGRhaWx5IHBhaXIuIEkgZG8gbm90IHVzZSBDaGF0R1BULCBHcm9rLCBvciBHZW1pbmkgZXZlcnkgZGF5LCBzbyBhIG1pc3Npbmcgbm90ZSBmcm9tIG9uZSBvZiB0aG9zZSB0aHJlZSB1c3VhbGx5IG1lYW5zIGEgcXVpZXQgZGF5LCBub3QgYSBicm9rZW4gc2V0dXAuIERvIG5vdCBjaGFzZSBhIG5vdGUgZnJvbSBhbiBhc3Npc3RhbnQgeW91IG5ldmVyIG9wZW5lZC4KCiMjIFRoZSBydWxlcyB0aGF0IGtlZXAgaXQgY2xlYW4KClRoZXNlIHJ1bGVzIHNhdmVkIG1lIGZyb20gYSBtZXNzeSBub3RlYm9vazoKCi0gKipPbmUgbm90ZSBwZXIgYXNzaXN0YW50IHBlciBkYXkuKiogVXBkYXRlIHRoZSBub3RlLiBOZXZlciBjcmVhdGUgYSBzZWNvbmQgb25lLgotICoqRm91ciBzZWN0aW9ucywgYWx3YXlzIHRoZSBzYW1lLioqIFdoYXQgaGFwcGVuZWQsIERlY2lzaW9ucywgRmFjdHMgYW5kIHByZWZlcmVuY2VzIGxlYXJuZWQsIE9wZW4gdGhyZWFkcy4KLSAqKk5vIHNlY3JldHMsIGV2ZXIuKiogTm8gcGFzc3dvcmRzLCBubyBjb2Rlcywgbm8gcGF5bWVudCBkZXRhaWxzLiBUaGlzIG5vdGVib29rIGlzIHNoYXJlZC4gVHJlYXQgaXQgdGhhdCB3YXkuCi0gKipOZXdlciB3aW5zLioqIElmIHR3byBub3RlcyBkaXNhZ3JlZSwgYmVsaWV2ZSB0aGUgbmV3ZXIgb25lLiBJZiB5b3VyIG93biBub3RlIGRpc2FncmVlcyB3aXRoIGFuIGFzc2lzdGFudCwgeW91ciBub3RlIHdpbnMuCi0gKipNYXJrIGd1ZXNzZXMgYXMgZ3Vlc3Nlcy4qKiBJZiBhbiBhc3Npc3RhbnQgaXMgbm90IHN1cmUsIGl0IHdyaXRlcyAidW52ZXJpZmllZCIuIEEgY29uZmlkZW50IHdyb25nIG5vdGUgaXMgd29yc2UgdGhhbiBubyBub3RlLgoKIyMgUHJvYmxlbXMgSSBoaXQsIGFuZCB0aGUgZml4ZXMKCioqR2VtaW5pIHNhaWQgaXQgY291bGQgbm90IGNvbm5lY3QuKiogSXQgd2FzIGNvbm5lY3RlZC4gVGhlIHNjcmVlbnNob3Qgc2hvd2VkIGEgRGlzY29ubmVjdCBidXR0b24gYW5kIGEgbGlzdCBvZiBhY3Rpb25zLiBUaGF0IG9ubHkgYXBwZWFycyBhZnRlciBhIHN1Y2Nlc3NmdWwgY29ubmVjdGlvbi4gVGVzdCB3aXRoIHRoZSBzZWFyY2ggcHJvbXB0IGJlZm9yZSB5b3UgY2hhbmdlIGFueXRoaW5nLgoKKipHZW1pbmkgc2hvd2VkICJJIGVuY291bnRlcmVkIGFuIGVycm9yLiBDb3VsZCB5b3UgdHJ5IGFnYWluPyIqKiBUaGUgcHJvbXB0IHdhcyB0b28gbG9uZyBhbmQgaGl0IHRoZSBhY3Rpb24gbGltaXQuIFRoZSBzaG9ydCBwcm9tcHQgd2l0aCB0aGUgZGF0YWJhc2UgSUQgZml4ZWQgaXQuCgoqKkdlbWluaSBrZXB0IHNheWluZyAiSSdtIGhhdmluZyBhIGhhcmQgdGltZSBmdWxmaWxsaW5nIHlvdXIgcmVxdWVzdC4iKiogVGhlIGNoYXQgaGFkIHRvbyBtYW55IGZhaWxlZCBhY3Rpb25zIGluIGl0cyBoaXN0b3J5LiBJIHN0YXJ0ZWQgYSBmcmVzaCBjaGF0LCBwaWNrZWQgTm90aW9uIHdpdGggdGhlIEAgbWVudSwgYW5kIHdhaXRlZCBhIGZldyBtaW51dGVzIGJldHdlZW4gcnVucy4KCioqQW4gYXNzaXN0YW50IHNhaWQgInNhdmVkIiBidXQgbm90aGluZyB3YXMgaW4gTm90aW9uLioqIFRoaXMgaXMgd2h5IEkgdmVyaWZ5IGZyb20gYSBzZWNvbmQgYXNzaXN0YW50LiBDaGVjayB0aGUgZGF0YWJhc2UgeW91cnNlbGYgZm9yIHRoZSBmaXJzdCBmZXcgbmlnaHRzLgoKKipPbmUgYXNzaXN0YW50IG1pc3NlZCBhIG5pZ2h0LioqIEl0IGhhcHBlbnMuIE9uIDE3IERlY2VtYmVyLCBteSBDaGF0R1BUIGVudHJ5IG5ldmVyIGFwcGVhcmVkIHdoaWxlIHRoZSBvdGhlciBmb3VyIHNhdmVkIHRoZWlycy4gSSBjaGVja2VkIGFnYWluIHRoZSBuZXh0IG1vcm5pbmcgYW5kIGl0IHdhcyBzdGlsbCBtaXNzaW5nLiBUaGUgcmVhZCBwcm9tcHQgcmVwb3J0cyB0aGUgZ2FwIGluIG9uZSBsaW5lLCBzbyBJIG5vdGljZSBpdCB0aGUgbmV4dCBtb3JuaW5nLgoKIyMgU3RhcnQgc21hbGxlciB0aGFuIEkgZGlkCgpZb3UgZG8gbm90IG5lZWQgZml2ZSBhc3Npc3RhbnRzLiBTdGFydCB3aXRoIHR3by4KCkNvbm5lY3QgYm90aCB0byBOb3Rpb24uIENyZWF0ZSB0aGUgcGFnZSBhbmQgdGhlIHRhYmxlLiBSdW4gdGhlIHNhdmUgcHJvbXB0IGJ5IGhhbmQgdG9uaWdodC4gVG9tb3Jyb3csIHJ1biB0aGUgcmVhZCBwcm9tcHQgaW4gdGhlIG90aGVyIGFzc2lzdGFudCBhbmQgc2VlIGlmIGl0IGtub3dzIHdoYXQgaGFwcGVuZWQuCgpJZiB0aGF0IHdvcmtzLCBhZGQgdGhlIHNjaGVkdWxlLiBUaGVuIGFkZCBtb3JlIGFzc2lzdGFudHMsIG9uZSBhdCBhIHRpbWUsIGFuZCB0ZXN0IGVhY2ggb25lIGJlZm9yZSB5b3UgdHJ1c3QgaXQuCgojIyBXaGF0IGNoYW5nZWQgZm9yIG1lCgpJIHN0b3BwZWQgYmVpbmcgdGhlIG1lc3NlbmdlciBiZXR3ZWVuIG15IGFzc2lzdGFudHMuCgpDbGF1ZGUncyBmaXJzdCBub3RlIGNhcnJpZWQgZmFjdHMgbXkgb3RoZXIgYXNzaXN0YW50cyBkaWQgbm90IGhhdmUsIGluY2x1ZGluZyBhIHJlbGVhc2UgZW1haWwgYW5kIGEgcGVuZGluZyBtZWRpYSBraXQuIEkgZGlkIG5vdCBjb3B5IHRoYXQgaW5mb3JtYXRpb24gYW55d2hlcmUuIEl0IHdhcyBpbiB0aGUgbm90ZWJvb2sgdGhlIG5leHQgbW9ybmluZywgYW5kIGV2ZXJ5IGFzc2lzdGFudCBjb3VsZCByZWFkIGl0LgoKVGhlIHN5c3RlbSBpcyBub3QgbWFnaWMuIEl0IGlzIGEgbm90ZWJvb2ssIGZpdmUgd3JpdGVycywgYW5kIGEgbmlnaHRseSBoYWJpdC4gVGhhdCBpcyB3aHkgaXQgd29ya3MsIGFuZCB0aGF0IGlzIHdoeSB5b3UgY2FuIGJ1aWxkIGl0IHRvby4KCiMjIFdoYXQgbmV4dAoKVGhlIGRhaWx5IG5vdGVib29rIGlzIHRoZSBiYXNlLiBJdCBpcyBub3QgdGhlIGVuZC4KCltSb3NzIE1vcnNhbGkgc3VnZ2VzdGVkIHRoZSBuZXh0IGxheWVyc10oaHR0cHM6Ly94LmNvbS9yb3NzbW9yc2FsaS9zdGF0dXMvMjEzMzE2MjYxMzAzMDc2ODk0OSksIGFuZCBteSBHcm9rIHN1Z2dlc3RlZCB0aGUgc2FtZSB0aGluZ3Mgb24gaXRzIG93bi4gV2hlbiB0d28gcGVvcGxlIHBvaW50IGF0IHRoZSBzYW1lIGdhcHMsIEkgbGlzdGVuLgoKPGJsb2NrcXVvdGUgY2xhc3M9InR3aXR0ZXItdHdlZXQiPjxhIGhyZWY9Imh0dHBzOi8veC5jb20vcm9zc21vcnNhbGkvc3RhdHVzLzIxMzMxNjI2MTMwMzA3Njg5NDkiPjwvYT48L2Jsb2NrcXVvdGU+CjxzY3JpcHQgYXN5bmMgc3JjPSJodHRwczovL3BsYXRmb3JtLnR3aXR0ZXIuY29tL3dpZGdldHMuanMiIGNoYXJzZXQ9InV0Zi04Ij48L3NjcmlwdD4KCkhlcmUgaXMgdGhlIHBsYW4sIGluIHBsYWluIHdvcmRzLiBPbiAxOSBEZWNlbWJlciwgSSBhZGRlZCB0aGUgZmlyc3QgdHdvOgoKLSAqKkEgbWVtb3JpZXMgZGF0YWJhc2UuKiogRGFpbHkgbm90ZXMgZ2V0IG9sZC4gU29tZSBmYWN0cyBzaG91bGQgc3RheSBjdXJyZW50IGZvcmV2ZXIsIGxpa2UgbXkgcm9sZSwgbXkgcHJlZmVyZW5jZXMsIGFuZCB0aGUgcGVvcGxlIEkgd29yayB3aXRoLiBJIHNlZWRlZCBtaW5lIHdpdGggZWlnaHQgZmFjdHMgSSBkbyBub3Qgd2FudCB0byByZXBlYXQuIFRoZSBkYWlseSBsb2cgcmVjb3JkcyB3aGF0IGhhcHBlbmVkLiBNZW1vcmllcyByZWNvcmQgd2hhdCBpcyBzdGlsbCB0cnVlLgotICoqQW4gb3BlcmF0aW5nIGd1aWRlLioqIE9uZSBzaG9ydCBwYWdlIG9mIHN0YW5kaW5nIHJ1bGVzLiBFdmVyeSBhc3Npc3RhbnQgcmVhZHMgaXQgZmlyc3QsIHNvIGVhY2ggb25lIGtub3dzIGhvdyB0byB1c2UgdGhlIGJyYWluLCBub3QganVzdCB3aGF0IGlzIGluIGl0LiBXaGVyZSBub3RlcyBnby4gV2hhdCBuZXZlciBnb2VzIGluLiBXaG9zZSBub3RlIHdpbnMgd2hlbiB0d28gbm90ZXMgZGlzYWdyZWUuIE1pbmUgYWxzbyBzYXlzIG5vdGhpbmcgZ29lcyBvdXQgd2l0aG91dCBteSBhcHByb3ZhbCBvZiB0aGUgZXhhY3QgZHJhZnQuCgpUaGUgcmVzdCBpcyBzdGlsbCBhaGVhZCBvZiBtZToKCi0gKipBIHByb2plY3Qgc3RhdHVzIGxpc3QuKiogT3BlbiB0aHJlYWRzIHNob3VsZCBub3Qgc3RheSBidXJpZWQgaW4gZGFpbHkgbm90ZXMuIExvbmctcnVubmluZyB3b3JrIGdldHMgaXRzIG93biByb3cgd2l0aCBhIHN0YXR1cywgYW4gb3duZXIsIGEgbmV4dCBzdGVwLCBhbmQgYSBkZWFkbGluZS4KLSAqKkEgZGVjaXNpb24gbG9nLioqIEJpZyBkZWNpc2lvbnMgZ2V0IHRoZWlyIG93biBkYXRlZCBlbnRyeSB3aXRoIHRoZSByZWFzb25pbmcuIE1vbnRocyBsYXRlciwgSSBjYW4gc2VlIHdoYXQgSSBkZWNpZGVkIGFuZCB3aGV0aGVyIGl0IHN0aWxsIGhvbGRzLgotICoqQSB3ZWVrbHkgc3VtbWFyeS4qKiBPbmUgc2hvcnQgcGFnZSBwZXIgd2VlayB0aGF0IHJvbGxzIHVwIGFsbCB0aGUgZGFpbHkgbm90ZXMuIExlc3Mgbm9pc2UuIE9uZSBjbGVhciBwaWN0dXJlIG9mIHdoZXJlIHRoaW5ncyBzdGFuZC4KClByb2plY3Qgc3RhdHVzIGlzIG5leHQsIHdoZW4gSSBhbSByZWFkeSBmb3IgaXQuIFRoZSBkYWlseSBsb2cgc3RheXMgYXMgaXQgaXMuIEl0IGlzIHRoZSByZWNvcmQgb2Ygd2hhdCBoYXBwZW5lZCBlYWNoIGRheS4gVGhlIG5ldyBsYXllcnMgaG9sZCB3aGF0IHJlbWFpbnMgdHJ1ZSBhZnRlciB0aGUgZGF5IGVuZHMuCgpJZiB5b3UgYXJlIGJ1aWxkaW5nIHlvdXIgb3duIHNoYXJlZCBicmFpbiwgZG8gbm90IHN0YXJ0IGhlcmUuIFN0YXJ0IHdpdGggdGhlIG5vdGVib29rLiBBZGQgbGF5ZXJzIG9ubHkgd2hlbiB5b3UgZmVlbCB0aGUgZ2FwIHRoZXkgZmlsbC4KCiMjIFJlbGF0ZWQgcmVhZGluZwoKVGhpcyBpcyBwYXJ0IG9mIGhvdyBJIGNvbm5lY3QgbXkgdG9vbHMgaW5zdGVhZCBvZiBjb3B5LXBhc3RpbmcgYmV0d2VlbiB0aGVtLiBJIHdyb3RlIGFib3V0IHR3byBlYXJsaWVyIHBpZWNlcyBvZiB0aGUgc2FtZSBoYWJpdDoKCi0gW0kgcmVwbGFjZWQgdGhlIHBhaWQgcGFydCBvZiBMYXRlbHkgd2l0aCBhIFRlbGVncmFtIGJvdF0oaHR0cHM6Ly9uaXNoYXQuYmxvZy9pLXJlcGxhY2VkLXRoZS1wYWlkLXBhcnQtb2YtbGF0ZWx5LXdpdGgtYS10ZWxlZ3JhbS1ib3QvKQotIFtJIGNvbm5lY3RlZCBHb29nbGUgQW5hbHl0aWNzIHRvIENsYXVkZSBEZXNrdG9wIHdpdGggR29vZ2xlJ3Mgb2ZmaWNpYWwgTUNQIHNlcnZlcl0oaHR0cHM6Ly9uaXNoYXQuYmxvZy9nb29nbGUtYW5hbHl0aWNzLW1jcC1jbGF1ZGUtZGVza3RvcC8pCg==
+---
+title: 'I gave my five AI assistants one shared brain. Here is how you can do it too.'
+description: 'I use Muse, Claude, ChatGPT, Grok, and Gemini. Here is the simple Notion system I built so all five share one memory, step by step, with copy-paste prompts.'
+pubDate: 'Dec 21 2026'
+category: 'work-systems'
+heroImage: '../../assets/shared-brain-for-my-ai-assistants.webp'
+---
+
+I use Muse, Claude, ChatGPT, Grok, and Gemini. Each one is good at different work, and each one forgets what the others know. I told Claude about a project on Monday, and on Tuesday ChatGPT knew nothing about it, so I copy-pasted the same background into chat after chat. I was the messenger between my own assistants, so I built them one shared brain in Notion. This post shows you how to build yours, step by step, with prompts you can copy and paste.
+
+**TL;DR**
+
+- I use five AI assistants, and none of them knew what the others had done.
+- I fixed this with one Notion page that all five can read and write.
+- Muse and Claude save a short note about my day every night, and the other three save on days I use them.
+- The next day, every assistant reads the notes before it starts work.
+- You need Notion, at least two AI assistants, and about 30 minutes.
+
+## The idea, in plain words
+
+Think of a notebook on a table. Five people share the notebook.
+
+Every night, each person writes one page. The page says what happened that day, what was decided, and what is still open. The next morning, everyone reads the new pages before starting work.
+
+My notebook is a Notion page. My five people are AI assistants.
+
+That is the whole system. There is no code. There is no server. If you can copy and paste, you can build this.
+
+![My Shared Brain page in Notion, with the rules for all five assistants at the top](../../assets/shared-brain-notion-page.webp)
+
+## What you need before you start
+
+You need three things:
+
+1. A free Notion account.
+2. At least two AI assistants. I use five, but two is enough to start.
+3. Assistants that can connect to Notion. Most big ones can. I explain each one below.
+
+One honest note. Menus change often, and some features need a paid plan. If a button name in this post does not match your screen, look for a similar name. The idea stays the same.
+
+## Step 1: Create the notebook in Notion
+
+First, create the place where the notes will live.
+
+1. Open Notion and create a new page.
+2. Name the page **Shared Brain**.
+3. At the top of the page, write these rules in your own words:
+   - One note per assistant per day.
+   - Never write passwords, codes, or payment details here.
+   - If two notes disagree, the newer note wins.
+   - My own notes win over every assistant note.
+4. Inside the page, type `/database` and choose **Table**. Name it **Daily Context Log**.
+
+Now set up the table columns. A table in Notion is like a simple spreadsheet. Each row is one note.
+
+Your table needs four columns:
+
+- **Name** — the title of the note, for example `2026-12-17 — Claude`.
+- **Date** — the day the note is about.
+- **Source** — who wrote it. Make this a **Select** column and add one option per assistant, plus one for yourself.
+- **Topics** — a short list of what the note covers.
+
+That is all. Do not add more columns. Simple is better here.
+
+![The Daily Context Log table with dated entries from Muse, Claude, ChatGPT, Grok, and Gemini](../../assets/shared-brain-daily-context-log.webp)
+
+## Step 2: Connect each assistant to Notion
+
+Each assistant needs permission to read and write in Notion. This permission step is called connecting. You do it once per assistant.
+
+The exact clicks differ a little. The pattern is always the same. Open the assistant's settings, find **Connectors** or **Connected Apps**, choose **Notion**, sign in, and approve access to your workspace.
+
+Here is what I did for each of mine:
+
+**Claude:** Settings, then Connectors, then Notion. Sign in and approve.
+
+**ChatGPT:** Settings, then Connectors or Apps, then Notion. Sign in and approve. On some plans, custom connectors need a setting turned on first. If you do not see Notion, check your plan.
+
+**Grok:** Connect apps, then add Notion as a custom connector. Grok asks for a server address. Paste this address: `https://mcp.notion.com/mcp`. Then sign in and approve.
+
+**Gemini:** This one took me the longest, so read carefully. On a computer, open gemini.google.com. Go to Settings, then Connected Apps. Under Custom apps, click **Add a custom app**. Paste this address: `https://mcp.notion.com/mcp`. Click Next and sign in to Notion. If a dialog opens again with an empty checkbox, tick the checkbox and click Connect a second time. That second click is the step most people miss.
+
+![Gemini connected to Notion MCP as a custom app, showing the Disconnect button](../../assets/shared-brain-gemini-notion-connector.webp)
+
+**Muse:** I connected Notion in Muse's connector settings and approved access to my workspace.
+
+A word you will see in these steps is **MCP**. You do not need to understand it deeply. MCP is a standard way for an AI assistant to use another app, like Notion. When an assistant asks for an MCP server address, it is asking where to knock. For Notion, the address is the one above.
+
+### Test the connection
+
+Do not skip this test. In each assistant, type this:
+
+```
+Using Notion, search for "Shared Brain" and tell me the page title.
+```
+
+If the assistant finds your page, the connection works. If it says it cannot, reconnect and approve access again. Fix one assistant at a time.
+
+## Step 3: Give each assistant the save prompt
+
+Now each assistant needs instructions. I call this the save prompt. You paste it once, and later you turn it into a nightly task.
+
+Copy this prompt. Change the assistant name and the time to match yours:
+
+```
+Save today's context to my Shared Brain in Notion.
+
+Find the "Shared Brain" page and its "Daily Context Log" database.
+Check if a note titled "YYYY-MM-DD — [Assistant Name]" already exists for today. If it exists, update it. If not, create it. Never create a second note for the same day.
+
+Set these properties:
+- Name: YYYY-MM-DD — [Assistant Name]
+- Date: today
+- Source: [Assistant Name]
+- Topics: a short comma-separated list
+
+Write the note with exactly these four sections:
+## What happened
+## Decisions
+## Facts and preferences learned
+## Open threads
+
+Base the note on my conversations with you today. If it was a quiet day, write a short note that says so. Mark anything unverified as unverified. Never include passwords, tokens, codes, or payment details.
+
+After saving, reply with the Notion link only.
+```
+
+Run this prompt once by hand in each assistant. Click **Allow** if the assistant asks permission. Then open Notion and check that the note is really there. Trust, but verify. I check from a second assistant, because one assistant saying "done" is not proof.
+
+![One saved entry open in Notion, showing the date, source, topics, and the four sections](../../assets/shared-brain-grok-entry.webp)
+
+### A special note for Gemini
+
+Gemini has a limit on how many actions it can take in one run. My first long prompt failed. Gemini searched, read, and then ran out of actions before it could write.
+
+The fix is a shorter prompt that skips the searching. For that, Gemini needs your database ID. Ask any connected assistant: "What is the data source ID of my Daily Context Log database?" Then use this short version for Gemini:
+
+```
+Using Notion, save my context for the day that just ended. Do not search first.
+
+Query the Daily Context Log data source [YOUR-DATABASE-ID] for a page titled "YYYY-MM-DD — Gemini" using that date. If it exists, update it. Otherwise create it in that data source.
+
+Properties: Name "YYYY-MM-DD — Gemini", Date that date, Source Gemini, Topics a short comma-separated list.
+Body, exactly four sections: ## What happened / ## Decisions / ## Facts and preferences learned / ## Open threads. Base it on my conversations with you today. Quiet day means a brief entry. Mark unverified items unverified. Never include passwords, tokens, codes, or payment details.
+
+After saving, reply with the Notion link only. Do not read the other assistants' entries in this run.
+```
+
+Also open Gemini's connector settings for Notion and set the write actions to **Always allow**. If you do not, the nightly run may stop and wait for you to click Allow while you sleep.
+
+## Step 4: Give each assistant the read prompt
+
+Saving is half the system. Reading is the other half.
+
+Use this prompt when you want an assistant to catch up:
+
+```
+Catch up on my Shared Brain in Notion. Do not search first.
+
+Query the Daily Context Log data source [YOUR-DATABASE-ID] and find the newest entry from each assistant. Fetch only those pages, nothing else.
+
+Then reply with a short summary:
+- One line per assistant: their date and the main thing they reported.
+- Then "New for me:" followed by any facts, decisions, or open threads that change what you know about me or my work.
+- If an assistant has no entry for the most recent date the others have, say so in one line.
+
+Do not create or update any pages in this run.
+```
+
+Keep the read prompt separate from the save prompt. One job per run. That is what keeps Gemini under its limit, and it makes every assistant more reliable.
+
+## Step 5: Make it run every night
+
+Now turn the save prompt into a scheduled task in each assistant. Most assistants have a scheduled tasks or automations feature. Create one task per assistant, set it to run daily, and paste the save prompt.
+
+Stagger the times. If all five write at the same minute, later ones cannot read earlier ones. My order looks like this, in my time zone:
+
+- Muse at 11:08pm
+- Claude at 11:30pm
+- ChatGPT at 11:50pm
+- Grok at 12:10am
+- Gemini at 12:30am
+
+Two details matter here:
+
+1. Grok and Gemini run after midnight. Their prompt must say "the day that just ended", so the note gets yesterday's date.
+2. Pick times when you are usually done working. A note saved at 9pm misses your 10pm decisions.
+
+If your assistant has no scheduled tasks, run the save prompt by hand at the end of your day. It takes one minute. The system still works.
+
+One honest note from my own use: Muse and Claude are my daily pair. I do not use ChatGPT, Grok, or Gemini every day, so a missing note from one of those three usually means a quiet day, not a broken setup. Do not chase a note from an assistant you never opened.
+
+## The rules that keep it clean
+
+These rules saved me from a messy notebook:
+
+- **One note per assistant per day.** Update the note. Never create a second one.
+- **Four sections, always the same.** What happened, Decisions, Facts and preferences learned, Open threads.
+- **No secrets, ever.** No passwords, no codes, no payment details. This notebook is shared. Treat it that way.
+- **Newer wins.** If two notes disagree, believe the newer one. If your own note disagrees with an assistant, your note wins.
+- **Mark guesses as guesses.** If an assistant is not sure, it writes "unverified". A confident wrong note is worse than no note.
+
+## Problems I hit, and the fixes
+
+**Gemini said it could not connect.** It was connected. The screenshot showed a Disconnect button and a list of actions. That only appears after a successful connection. Test with the search prompt before you change anything.
+
+**Gemini showed "I encountered an error. Could you try again?"** The prompt was too long and hit the action limit. The short prompt with the database ID fixed it.
+
+**Gemini kept saying "I'm having a hard time fulfilling your request."** The chat had too many failed actions in its history. I started a fresh chat, picked Notion with the @ menu, and waited a few minutes between runs.
+
+**An assistant said "saved" but nothing was in Notion.** This is why I verify from a second assistant. Check the database yourself for the first few nights.
+
+**One assistant missed a night.** It happens. On 17 December, my ChatGPT entry never appeared while the other four saved theirs. I checked again the next morning and it was still missing. The read prompt reports the gap in one line, so I notice it the next morning.
+
+## Start smaller than I did
+
+You do not need five assistants. Start with two.
+
+Connect both to Notion. Create the page and the table. Run the save prompt by hand tonight. Tomorrow, run the read prompt in the other assistant and see if it knows what happened.
+
+If that works, add the schedule. Then add more assistants, one at a time, and test each one before you trust it.
+
+## What changed for me
+
+I stopped being the messenger between my assistants.
+
+Claude's first note carried facts my other assistants did not have, including a release email and a pending media kit. I did not copy that information anywhere. It was in the notebook the next morning, and every assistant could read it.
+
+The system is not magic. It is a notebook, five writers, and a nightly habit. That is why it works, and that is why you can build it too.
+
+## What next
+
+The daily notebook is the base. It is not the end.
+
+[Ross Morsali suggested the next layers](https://x.com/rossmorsali/status/2133162613030768949), and my Grok suggested the same things on its own. When two people point at the same gaps, I listen.
+
+<blockquote class="twitter-tweet"><a href="https://x.com/rossmorsali/status/2133162613030768949"></a></blockquote>
+<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+
+Here is the plan, in plain words. On 19 December, I added the first two:
+
+- **A memories database.** Daily notes get old. Some facts should stay current forever, like my role, my preferences, and the people I work with. I seeded mine with eight facts I do not want to repeat. The daily log records what happened. Memories record what is still true.
+- **An operating guide.** One short page of standing rules. Every assistant reads it first, so each one knows how to use the brain, not just what is in it. Where notes go. What never goes in. Whose note wins when two notes disagree. Mine also says nothing goes out without my approval of the exact draft.
+
+The rest is still ahead of me:
+
+- **A project status list.** Open threads should not stay buried in daily notes. Long-running work gets its own row with a status, an owner, a next step, and a deadline.
+- **A decision log.** Big decisions get their own dated entry with the reasoning. Months later, I can see what I decided and whether it still holds.
+- **A weekly summary.** One short page per week that rolls up all the daily notes. Less noise. One clear picture of where things stand.
+
+Project status is next, when I am ready for it. The daily log stays as it is. It is the record of what happened each day. The new layers hold what remains true after the day ends.
+
+If you are building your own shared brain, do not start here. Start with the notebook. Add layers only when you feel the gap they fill.
+
+## Related reading
+
+This is part of how I connect my tools instead of copy-pasting between them. I wrote about two earlier pieces of the same habit:
+
+- [I replaced the paid part of Lately with a Telegram bot](https://nishat.blog/i-replaced-the-paid-part-of-lately-with-a-telegram-bot/)
+- [I connected Google Analytics to Claude Desktop with Google's official MCP server](https://nishat.blog/google-analytics-mcp-claude-desktop/)
