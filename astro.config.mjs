@@ -6,6 +6,7 @@ import { defineConfig, fontProviders } from 'astro/config';
 
 // https://astro.build/config
 export default defineConfig({
+	build: { inlineStylesheets: 'always' },
 	site: 'https://nishat.blog',
 	integrations: [mdx(), sitemap({
 			// Exclude category archives and posts that are noindex (keep in sync with `noindex: true` frontmatter)
