@@ -22,12 +22,50 @@ const posts = (await getCollection('blog')).sort(
 			<span class="mono">All writings</span>
 			<h1>Writing</h1>
 			<div class="list">{posts.map((post) => <PostRow post={post} />)}</div>
+			<div id="hover-preview" aria-hidden="true"><img alt="" /><span></span></div>
 		</main>
 		<Footer />
+	<script>
+			const preview = document.getElementById('hover-preview');
+			const img = preview?.querySelector('img');
+			const label = preview?.querySelector('span');
+			if (preview && img && label && matchMedia('(hover: hover)').matches) {
+				document.querySelectorAll('a.row[data-hero]').forEach((row) => {
+					row.addEventListener('mouseenter', () => {
+						img.src = row.dataset.hero;
+						label.textContent = row.dataset.title;
+						preview.classList.add('on');
+					});
+					row.addEventListener('mouseleave', () => preview.classList.remove('on'));
+				});
+				addEventListener('mousemove', (e) => {
+					const w = 340, h = 220;
+					let x = e.clientX + 24, y = e.clientY - h / 2;
+					if (x + w > innerWidth - 16) x = e.clientX - w - 24;
+					y = Math.max(16, Math.min(y, innerHeight - h - 16));
+					preview.style.transform = `translate(${x}px, ${y}px)`;
+				});
+			}
+		</script>
 	</body>
 </html>
 
 <style>
 	.page { padding-top: 64px; padding-bottom: 96px; }
 	h1 { margin: 8px 0 24px; }
+	#hover-preview {
+		position: fixed; left: 0; top: 0; width: 340px; height: 220px;
+		border-radius: 16px; overflow: hidden; pointer-events: none;
+		opacity: 0; transition: opacity 0.18s ease; z-index: 50;
+		box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+	}
+	#hover-preview.on { opacity: 1; }
+	#hover-preview img { width: 100%; height: 100%; object-fit: cover; display: block; }
+	#hover-preview span {
+		position: absolute; left: 0; right: 0; bottom: 0;
+		padding: 28px 16px 12px; color: #fff; font-family: var(--font-display);
+		font-weight: 600; font-size: 16px; line-height: 1.3;
+		background: linear-gradient(transparent, rgba(0,0,0,0.75));
+	}
+	@media (hover: none) { #hover-preview { display: none; } }
 </style>
