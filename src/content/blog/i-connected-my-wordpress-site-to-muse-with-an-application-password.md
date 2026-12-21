@@ -1,6 +1,6 @@
 ---
-title: 'I connected my WordPress site to Muse with an Application Password. Here is how.'
-description: 'Claude already managed nishishere.com through an Application Password and the REST API. Here is how I gave Muse the same access in about five minutes.'
+title: 'I connected my WordPress site to Muse with an Application Password. Here's how.'
+description: 'Claude already managed nishishere.com through an Application Password and the REST API. Here's how I gave Muse the same access in about five minutes.'
 pubDate: 'Dec 22 2026'
 category: 'work-systems'
 heroImage: '../../assets/i-connected-my-wordpress-site-to-muse-with-an-application-password.webp'
