@@ -1,5 +1,5 @@
 export const SITE_TITLE = 'nishat.blog';
-export const SITE_DESCRIPTION = 'Personal blog by Nishat — writing about things that matter.';
+export const SITE_DESCRIPTION = 'Personal blog by Nishat Shahriyar. Writing about tech, marketing, AI tools, my workflows — plus the things I read, watch, and enjoy.';
 
 export const CATEGORIES = {
 	personal: {
