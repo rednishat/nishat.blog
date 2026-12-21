@@ -56,7 +56,7 @@ const newsletters = [
 				</div>
 				<div class="photo">
 					<span class="ring"></span>
-					<Image src={heroPhoto} alt="Nishat Shahriyar" width={760} height={760} loading="eager" />
+					<Image src={heroPhoto} alt="Nishat Shahriyar" width={760} height={760} widths={[380, 560, 760]} sizes="(max-width: 760px) 80vw, 520px" loading="eager" fetchpriority="high" />
 				</div>
 			</section>
 
@@ -72,7 +72,7 @@ const newsletters = [
 						{featured.map((post) => (
 							<a class="card" href={`/${post.id}/`}>
 								{post.data.heroImage && (
-									<Image src={post.data.heroImage} alt="" width={1200} height={675} class="cover" />
+									<Image src={post.data.heroImage} alt={post.data.title} width={960} height={540} widths={[480, 720, 960]} sizes="(max-width: 760px) 92vw, 560px" class="cover" />
 								)}
 								<div class="meta">
 									<CategoryTag category={post.data.category} />
