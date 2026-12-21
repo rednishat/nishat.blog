@@ -10,7 +10,7 @@ interface Props {
 const { post } = Astro.props;
 ---
 
-<a class="row" href={`/${post.id}/`}>
+<a class="row" href={`/${post.id}/`} data-hero={post.data.heroImage?.src} data-title={post.data.title}>
 	<span class="date mono"><FormattedDate date={post.data.pubDate} /></span>
 	<span class="title">{post.data.title}</span>
 	<CategoryTag category={post.data.category} />
