@@ -63,6 +63,16 @@ Every night, Muse checks each site's public data: site title and description, po
 
 One bug is worth documenting. A snapshot run failed to fetch the second page of NishNama's posts and reported 78 posts as removed. Nothing was removed. Muse fixed the fetch to retry and abort on incomplete data instead of committing a partial snapshot, and cleaned the false changelog entries.
 
+## Update, 23 December: the snapshots run themselves now
+
+One thing annoyed me. Every Muse commit needs my approval click, because GitHub write permission in Muse only offers Ask or Deny. There is no Allow. So the nightly snapshot was automatic except for one click from me, every night.
+
+The fix was to take Muse out of the loop. Each repo now has a GitHub Actions workflow and a small snapshot script. Every night at 11:52pm Dhaka time, GitHub itself checks the site, writes the snapshot and changelog, and commits with its own bot account. No approval, no click.
+
+I added the two files to each repo by hand, one repo at a time, and ran each workflow once to verify. All four committed cleanly. Then Muse turned off its own nightly job so nothing double-commits.
+
+The lesson: when an AI assistant's permission system blocks full automation, move the recurring part into the platform's own automation and keep the assistant for setup and verification.
+
 ## What I learned
 
 - Binary files and the GitHub API do not mix. Upload images as files, not encoded text.
